@@ -1,5 +1,35 @@
 [
     {
+        "slug": "turniej-quake-iii-arena",
+        "name": "Turniej Quake III Arena",
+        "location": "Komnata Kości",
+        "address": "Cechowa 4, Chojnice",
+        "date": "2026-11-13 19:00",
+        "eventLink": "https://fb.me/e/6DOOiq02S",
+        "type": "video-games",
+        "description": "<p>Rocket jumpy, railguny i fragowanie wszystkiego, co się rusza!</p><p>Tym razem cofamy się do czasów, kiedy FPS-y nie potrzebowały battle passów, sezonowych przepustek ani odblokowywania 213 skórek do broni. Wystarczyła arena, kilka giwer i ktoś, kto akurat znalazł wyrzutnię rakiet. 😎</p><p>Zapraszamy na turniej QUAKE III ARENA!</p><p>Nieważne, czy pamiętacie czasy LAN party, czy dopiero zamierzacie poznać tę legendę — wpadajcie sprawdzić swój refleks, celność i umiejętność unikania rakiet lecących prosto w twarz.</p><p>🎮 Quake III Arena<br>📍 Komnata Kości</p><p>🏆 Kto zostanie królem areny, a kto będzie regularnie oglądał napis „You have been fragged”?</p><p>Warunkiem uczestnictwa jest zakup dowolnej rzeczy przy barze.</p><p>Przygotujcie myszki, rozgrzejcie nadgarstki i pamiętajcie:</p><p>CAMPING IS NOT AN OPTION. 🔥</p>",
+        "tags": [
+            "Bez zapisów",
+            "Turniej",
+            "Gry cyfrowe"
+        ]
+    },
+    {
+        "slug": "otwarte-sesje-rpg-z-minoturem-16",
+        "name": "Otwarte Sesje RPG z Minoturem #16",
+        "location": "Komnata Kości",
+        "address": "Cechowa 4, Chojnice",
+        "date": "2026-11-07 15:00",
+        "eventLink": "https://fb.me/e/7BkZmmRJ4",
+        "type": "rpg",
+        "description": "<p>Już po raz kolejny zapraszamy wszystkich do wspólnego odkrywania gier fabularnych! Nie musisz znać żadnych zasad ani mieć doświadczenia z RPG – wszystko tłumaczymy na miejscu. Nie prowadzimy również zapisów – wystarczy, że przyjdziesz.</p><p>Tym razem przygotowaliśmy dla Was:</p><p>🐉 Dragonbane – klasyczne fantasy pełne niebezpiecznych lochów, niezwykłych stworzeń i bohaterskich przygód. Chwyć za miecz, przygotuj zaklęcia i rusz na wyprawę!</p><p>👻 Stowarszyszenie Łowców Yokai - Walcz z yokai, rozwiązuj mroczne zagadki i odkrywaj tajemnice nawiedzonego świata.</p><p>Niezależnie od tego, czy wolicie epickie przygody w świecie fantasy, czy tajne operacje przeciwko niewyobrażalnym zagrożeniom – znajdziecie coś dla siebie.</p><p>📍 Do zobaczenia w sobotę o 15:00 w Komnacie Kości! 🎲</p>",
+        "tags": [
+            "Dla początkujących",
+            "Bez zapisów",
+            "RPG"
+        ]
+    },
+    {
         "slug": "halloween-w-komnacie-kosci",
         "name": "Halloween w Komnacie Kości",
         "location": "Komnata Kości",

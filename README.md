@@ -77,6 +77,8 @@ The folder name becomes the URL: `/galeria/<slug>`.
 
 Re-running the script keeps the existing order, swaps non-webp entries for their `.webp` twins and only appends genuinely new photos, so curated entries survive.
 
+Commit both the converted `.webp` files and `src/data/galleries.json`; CI fails if they drift.
+
 `.heic` files have to be converted by hand first.
 
 ## Project structure
@@ -100,7 +102,7 @@ Re-running the script keeps the existing order, swaps non-webp entries for their
 
 Pushing to `main` triggers GitHub Actions:
 
-- **CI** (`ci.yml`) checks formatting with `npm run format:check`.
+- **CI** (`ci.yml`) checks formatting with `npm run format:check` and re-runs `sync:galleries`, failing if `src/data/galleries.json` or the converted photos are not committed.
 - **Deploy** (`pages.yml`) runs `npm run build` — `vite-ssg` prerendering plus `sitemap.xml` generation — and publishes `dist/` to GitHub Pages.
 
 The custom domain comes from `public/CNAME` (`minotur.pl`), and `public/robots.txt` points crawlers at the generated sitemap.

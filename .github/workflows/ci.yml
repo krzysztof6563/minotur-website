@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  format:
+  checks:
     runs-on: ubuntu-latest
 
     steps:
@@ -23,3 +23,14 @@ jobs:
 
       - name: Check formatting
         run: npm run format:check
+
+      - name: Sync gallery index
+        run: npm run sync:galleries
+
+      - name: Check galleries are committed
+        run: |
+          if [ -n "$(git status --porcelain -- src/data/galleries.json src/assets/images/galleries)" ]; then
+            git status --short -- src/data/galleries.json src/assets/images/galleries
+            echo "Gallery data is out of date. Run 'make sync-galleries' and commit the result."
+            exit 1
+          fi

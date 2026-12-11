@@ -16,8 +16,19 @@
                         <li>Telefon: <a href="tel:+48455562834">+48 455 562 834</a></li>
                         <li>
                             Social media – napisz do nas na
-                            <a href="https://www.facebook.com/minotur.chojnice/" target="_blank">Facebooku</a> lub
-                            <a href="https://www.instagram.com/minotur.chojnice" target="_blank">Instagramie</a>
+                            <a
+                                href="https://www.facebook.com/minotur.chojnice/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >Facebooku</a
+                            >
+                            lub
+                            <a
+                                href="https://www.instagram.com/minotur.chojnice"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >Instagramie</a
+                            >
                         </li>
                     </ul>
 

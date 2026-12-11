@@ -1,11 +1,12 @@
 <template>
     <header>
         <div class="container">
-            <a class="logo" href="/">
+            <RouterLink class="logo" to="/">
                 <img :src="logoURL" alt="Minotur - Chojnickie Stowarzyszenie Fantastyki i Popkultury" id="logo" />
-            </a>
+            </RouterLink>
 
             <button
+                ref="toggleButton"
                 class="menu-toggle"
                 :class="{ open: isMenuOpen }"
                 type="button"
@@ -22,10 +23,17 @@
             </nav>
         </div>
 
-        <div class="menu-scrim" :class="{ open: isMenuOpen }" @click="closeMenu"></div>
+        <div class="menu-scrim" :class="{ open: isMenuOpen }" aria-hidden="true" @click="closeMenu"></div>
 
-        <nav id="mobile-menu" class="mobile-menu" :class="{ open: isMenuOpen }" aria-label="Menu mobilne">
-            <button class="menu-close" type="button" @click="closeMenu">
+        <nav
+            id="mobile-menu"
+            class="mobile-menu"
+            :class="{ open: isMenuOpen }"
+            :inert="!isMenuOpen || undefined"
+            :aria-hidden="isMenuOpen ? 'false' : 'true'"
+            aria-label="Menu mobilne"
+        >
+            <button ref="closeButton" class="menu-close" type="button" @click="closeMenu">
                 <span class="sr-only">Zamknij menu</span>
                 <span aria-hidden="true" class="close-icon"></span>
             </button>
@@ -36,18 +44,46 @@
 
 <script setup>
 import logoURL from "@/assets/logo.svg";
-import { ref } from "vue";
+import { nextTick, onMounted, onUnmounted, ref } from "vue";
 import NavLinks from "./NavLinks.vue";
 
 const isMenuOpen = ref(false);
+const toggleButton = ref(null);
+const closeButton = ref(null);
 
-const toggleMenu = () => {
-    isMenuOpen.value = !isMenuOpen.value;
+const toggleMenu = async () => {
+    if (isMenuOpen.value) {
+        closeMenu();
+        return;
+    }
+
+    isMenuOpen.value = true;
+    await nextTick();
+    closeButton.value?.focus();
 };
 
 const closeMenu = () => {
+    if (!isMenuOpen.value) {
+        return;
+    }
+
     isMenuOpen.value = false;
+    toggleButton.value?.focus();
 };
+
+const handleKeydown = (event) => {
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+};
+
+onMounted(() => {
+    window.addEventListener("keydown", handleKeydown);
+});
+
+onUnmounted(() => {
+    window.removeEventListener("keydown", handleKeydown);
+});
 </script>
 
 <style lang="scss">
@@ -245,11 +281,15 @@ header {
     padding: 6rem 2rem 2rem;
     background: hsl(231, 14%, 18%);
     transform: translateX(100%);
-    transition: transform 0.3s ease;
+    visibility: hidden;
+    transition:
+        transform 0.3s ease,
+        visibility 0.3s ease;
     z-index: 20;
 
     &.open {
         transform: translateX(0);
+        visibility: visible;
     }
 
     ul {

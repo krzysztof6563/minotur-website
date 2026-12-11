@@ -15,7 +15,7 @@
             >
                 <Picture
                     :src="image"
-                    :alt="`Minotur Chojnice - ${gallery.title} - zdjęcie ${index}`"
+                    :alt="`Minotur Chojnice - ${gallery.title} - zdjęcie ${index + 1}`"
                     class="gallery-image w-100 gallery-img rounded"
                     sizes="(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 100vw"
                 />

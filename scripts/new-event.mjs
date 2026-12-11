@@ -137,6 +137,19 @@ async function run() {
             throw new Error(`Invalid date "${date}". Use the format YYYY-MM-DD HH:MM.`);
         }
 
+        const endDate =
+            (args["end-date"] ?? (await ask("End date (optional, YYYY-MM-DD HH:MM)", { fallback: "" }))) || "";
+
+        if (endDate) {
+            if (!isValidDate(endDate)) {
+                throw new Error(`Invalid end date "${endDate}". Use the format YYYY-MM-DD HH:MM.`);
+            }
+
+            if (new Date(endDate.replace(" ", "T")) <= new Date(date.replace(" ", "T"))) {
+                throw new Error("End date must be after the start date.");
+            }
+        }
+
         const location = args.location ?? (await ask("Location", { fallback: defaults.location }));
         const address = args.address ?? (await ask("Address", { fallback: defaults.address }));
         const eventLink = (args.link ?? (await ask("Event link (optional)", { fallback: "" }))) || null;
@@ -154,6 +167,7 @@ async function run() {
             location,
             address,
             date,
+            ...(endDate ? { endDate } : {}),
             eventLink,
             type,
             description,

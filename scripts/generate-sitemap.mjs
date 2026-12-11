@@ -12,7 +12,6 @@ const publicDir = path.join(rootDir, "public");
 const distDir = path.join(rootDir, "dist");
 const cnamePath = path.join(publicDir, "CNAME");
 const outputPath = path.join(distDir, "sitemap.xml");
-const buildTimestamp = new Date();
 
 function normalizeSiteUrl(siteUrl) {
     const value = siteUrl.trim();
@@ -26,10 +25,6 @@ function normalizeSiteUrl(siteUrl) {
     return withProtocol.replace(/\/+$/, "");
 }
 
-function formatLastMod(date) {
-    return date.toISOString();
-}
-
 function isSitemapRoute(route) {
     return route.path && !route.path.includes(":");
 }
@@ -38,16 +33,15 @@ function isEventRoutePath(routePath) {
     return routePath.startsWith("/wydarzenie/");
 }
 
-function buildUrlEntry(siteUrl, routePath, lastmod) {
+function buildUrlEntry(siteUrl, routePath) {
     const location = routePath === "/" ? siteUrl : `${siteUrl}${routePath}`;
 
-    return ["  <url>", `    <loc>${location}</loc>`, `    <lastmod>${lastmod}</lastmod>`, "  </url>"].join("\n");
+    return ["  <url>", `    <loc>${location}</loc>`, "  </url>"].join("\n");
 }
 
 async function main() {
     const cname = await readFile(cnamePath, "utf8");
     const siteUrl = normalizeSiteUrl(process.env.SITE_URL ?? cname);
-    const lastmod = formatLastMod(buildTimestamp);
     const staticRoutePaths = routes
         .filter(isSitemapRoute)
         .map((route) => route.path)
@@ -60,7 +54,7 @@ async function main() {
     const sitemap = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-        ...routePaths.map((routePath) => buildUrlEntry(siteUrl, routePath, lastmod)),
+        ...routePaths.map((routePath) => buildUrlEntry(siteUrl, routePath)),
         "</urlset>",
         "",
     ].join("\n");

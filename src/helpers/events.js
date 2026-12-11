@@ -95,15 +95,18 @@ const formatEventDate = (dateString) =>
         timeStyle: "short",
     });
 
-const upcomingEvents = (() => {
-    const now = new Date();
-    const filteredEvents = eventsData.filter((event) => {
-        const cutoff = parseEventDate(event.date);
-        cutoff.setDate(cutoff.getDate() + 1);
-        return now < cutoff;
-    });
+const isEventPast = (event, referenceTime = new Date()) => {
+    const cutoff = parseEventDate(event.date);
+    cutoff.setDate(cutoff.getDate() + 1);
+    return referenceTime >= cutoff;
+};
 
-    return filteredEvents.sort((a, b) => parseEventDate(a.date) - parseEventDate(b.date));
-})();
+const now = new Date();
+const upcomingEvents = eventsData
+    .filter((event) => !isEventPast(event, now))
+    .sort((a, b) => parseEventDate(a.date) - parseEventDate(b.date));
+const pastEvents = eventsData
+    .filter((event) => isEventPast(event, now))
+    .sort((a, b) => parseEventDate(b.date) - parseEventDate(a.date));
 
-export { events, upcomingEvents, getEventTypeNameAndEmoji, parseEventDate, formatEventDate };
+export { events, upcomingEvents, pastEvents, isEventPast, getEventTypeNameAndEmoji, parseEventDate, formatEventDate };

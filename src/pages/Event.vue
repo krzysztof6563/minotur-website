@@ -30,7 +30,8 @@
 <script setup>
 import { useHead } from "@unhead/vue";
 import { getGalleryResponsiveImage } from "@/assets/images/responsiveGallery";
-import { seoDefaults, stripHtml, usePageSeo } from "@/composables/usePageSeo";
+import { seoDefaults, usePageSeo } from "@/composables/usePageSeo";
+import { stripHtml } from "@/helpers/text.js";
 import EventTable from "../components/EventTable.vue";
 import EventChips from "../components/EventChips.vue";
 import { events, isEventPast, parseEventDate } from "../helpers/events";

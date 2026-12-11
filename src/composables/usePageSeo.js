@@ -1,4 +1,5 @@
 import { useHead } from "@unhead/vue";
+import { stripHtml } from "../helpers/text.js";
 
 const SITE_NAME = "Stowarzyszenie Minotur";
 const SITE_URL = "https://minotur.pl";
@@ -13,13 +14,6 @@ function resolveValue(value) {
 
 function absoluteUrl(path = "/") {
     return new URL(path, SITE_URL).toString();
-}
-
-export function stripHtml(value = "") {
-    return value
-        .replace(/<[^>]*>/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
 }
 
 export function usePageSeo({

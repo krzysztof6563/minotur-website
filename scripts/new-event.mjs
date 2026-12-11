@@ -4,16 +4,12 @@ import { createInterface } from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 import { fileURLToPath } from "node:url";
 
+import { eventTypes } from "../src/helpers/eventTypes.js";
+import { isValidDate } from "./lib/validation.mjs";
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const eventsJsonPath = path.resolve(__dirname, "../src/data/events.json");
-
-const eventTypes = [
-    { value: "rpg", label: "RPG" },
-    { value: "video-games", label: "Gry cyfrowe" },
-    { value: "prel", label: "Spotkanie" },
-    { value: "larp", label: "LARP" },
-];
 
 const defaults = {
     location: "Komnata Kości",
@@ -62,14 +58,6 @@ function parseArgs(argv) {
     }
 
     return args;
-}
-
-function isValidDate(value) {
-    if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(value)) {
-        return false;
-    }
-
-    return !Number.isNaN(new Date(value.replace(" ", "T")).getTime());
 }
 
 async function run() {

@@ -7,6 +7,8 @@
     "dev": "vite dev",
     "build": "vite-ssg build && node scripts/generate-sitemap.mjs",
     "preview": "vite preview",
+    "test": "node --test",
+    "validate:data": "node scripts/validate-data.mjs",
     "sync:galleries": "node scripts/sync-galleries.mjs",
     "new:event": "node scripts/new-event.mjs",
     "format": "prettier --write .",

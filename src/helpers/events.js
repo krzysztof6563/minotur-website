@@ -1,48 +1,7 @@
 import eventsData from "../data/events.json" with { type: "json" };
+import { getEventTypeNameAndEmoji } from "./eventTypes.js";
 
 const events = eventsData;
-
-const getEventTypeNameAndEmoji = (event) => {
-    let name = "";
-    let emoji = "";
-
-    switch (event.type) {
-        case "rpg":
-            name = "RPG";
-            emoji = "🎲";
-            break;
-
-        case "video-games":
-            name = "Gry cyfrowe";
-            emoji = "🎮";
-            break;
-
-        case "prel":
-            name = "Spotkanie";
-            emoji = "🗒️";
-            break;
-
-        case "larp":
-            name = "LARP";
-            emoji = "🎭";
-            break;
-
-        case "other":
-            name = "Inne";
-            emoji = "🃏";
-            break;
-
-        default:
-            name = "Wydarzenie";
-            emoji = "📌";
-    }
-
-    return {
-        name: name,
-        emoji: emoji,
-    };
-};
-
 const EVENT_TIME_ZONE = "Europe/Warsaw";
 const EVENT_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})$/;
 const eventDatePartsFormatter = new Intl.DateTimeFormat("en-US", {
@@ -101,12 +60,23 @@ const isEventPast = (event, referenceTime = new Date()) => {
     return referenceTime >= cutoff;
 };
 
-const now = new Date();
-const upcomingEvents = eventsData
-    .filter((event) => !isEventPast(event, now))
-    .sort((a, b) => parseEventDate(a.date) - parseEventDate(b.date));
+const getUpcomingEvents = (eventList, now = new Date()) =>
+    eventList
+        .filter((event) => !isEventPast(event, now))
+        .sort((a, b) => parseEventDate(a.date) - parseEventDate(b.date));
+
+const upcomingEvents = getUpcomingEvents(eventsData);
 const pastEvents = eventsData
-    .filter((event) => isEventPast(event, now))
+    .filter((event) => isEventPast(event))
     .sort((a, b) => parseEventDate(b.date) - parseEventDate(a.date));
 
-export { events, upcomingEvents, pastEvents, isEventPast, getEventTypeNameAndEmoji, parseEventDate, formatEventDate };
+export {
+    events,
+    upcomingEvents,
+    pastEvents,
+    isEventPast,
+    getEventTypeNameAndEmoji,
+    parseEventDate,
+    formatEventDate,
+    getUpcomingEvents,
+};

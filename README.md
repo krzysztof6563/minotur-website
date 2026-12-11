@@ -83,7 +83,8 @@ The folder name becomes the URL: `/galeria/<slug>`.
 
 Re-running the script keeps the existing order, swaps non-webp entries for their `.webp` twins and only appends genuinely new photos, so curated entries survive.
 
-Commit both the converted `.webp` files and `src/data/galleries.json`; CI fails if they drift.
+Commit the converted `.webp` files and `src/data/galleries.json`; CI fails if they drift.
+Originals (`.jpg`, `.png`, `.heic`, …) stay on disk but are git-ignored, so only `.webp` files are committed.
 
 `.heic` files have to be converted by hand first.
 

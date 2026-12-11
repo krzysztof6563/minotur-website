@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Gallery originals are converted to .webp by `make sync-galleries`
+src/assets/images/galleries/**
+!src/assets/images/galleries/**/
+!src/assets/images/galleries/**/*.webp
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

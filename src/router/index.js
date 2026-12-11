@@ -29,6 +29,11 @@ export const routes = [
     ...galleryRoutes,
     ...eventRoutes,
     {
+        path: "/wydarzenia/archiwum",
+        name: "EventArchive",
+        component: () => import("../pages/EventArchive.vue"),
+    },
+    {
         path: "/404",
         name: "NotFoundPage",
         component: () => import("../pages/NotFound.vue"),

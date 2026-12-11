@@ -1,7 +1,10 @@
 <template>
     <section id="wydarzenia">
         <div class="container section-pad">
-            <h2>Nadchodzące wydarzenia</h2>
+            <div class="events-header">
+                <h2>Nadchodzące wydarzenia</h2>
+                <RouterLink to="/wydarzenia/archiwum" class="archive-link">Zobacz archiwum wydarzeń →</RouterLink>
+            </div>
             <div class="grid-2x">
                 <div class="list" v-if="upcomingEvents.length > 0">
                     <div class="event" v-for="event in upcomingEvents" :key="event.name">
@@ -69,6 +72,19 @@ onBeforeUnmount(() => {
         grid-template-columns: 2fr 4fr;
         gap: 4rem;
     }
+}
+
+.events-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.archive-link {
+    margin-bottom: 2rem;
+    font-weight: 500;
 }
 
 .list {

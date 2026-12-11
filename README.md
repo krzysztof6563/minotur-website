@@ -53,6 +53,7 @@ Rerun `make install` after `package.json` changes. Run `make` (or `make help`) t
 ## Adding content
 
 Events and galleries both live in JSON files in `src/data/`.
+
 Galleries need the local tooling, because the photos have to be converted to `.webp`.
 
 ### Events

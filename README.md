@@ -9,7 +9,7 @@
     <a href="https://github.com/krzysztof6563/minotur-website/actions/workflows/ci.yml"><img src="https://github.com/krzysztof6563/minotur-website/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
 </p>
 
-A statically prerendered site: a landing page with upcoming events, a calendar, event and gallery pages, plus the info and contact sections.
+A statically prerendered site: a landing page with upcoming events, a calendar, event and gallery pages, an event archive, plus the info and contact sections.
 
 All copy is in Polish, with per-page metadata, JSON-LD, a generated sitemap and a prerendered `404`.
 
@@ -64,19 +64,19 @@ Galleries need the local tooling, because the photos have to be converted to `.w
 
 Run `make new-event` and answer the prompts.
 
-The script asks for the same fields — name, slug, type, date, location and address, link, tags and description — then inserts the validated entry at the top of `src/data/events.json`.
+The script asks for the same fields — name, slug, type, date and optional end date, location and address, link, tags and description — then inserts the validated entry at the top of `src/data/events.json`.
 
 Edit the file afterwards to refine the description or tags.
 
 Run `make validate-data` after editing by hand — it checks required fields, slugs, dates, event types and gallery image paths, and CI runs the same check.
 
-The event page lives at `/wydarzenie/<slug>`.
+The event page lives at `/wydarzenie/<slug>`. Past events are listed at `/wydarzenia/archiwum`; their pages stay reachable but are marked `noindex` for search engines.
 
 ### Galleries
 
 1. Create `src/assets/images/galleries/<slug>/` and drop the photos in.
 2. Run `make sync-galleries`. The script converts `.jpg`, `.jpeg`, `.png`, `.avif`, `.gif`, `.tif` and `.tiff` files to `.webp` (max 1600 px, quality 75) and merges the folder into `src/data/galleries.json` with an auto-generated title and image list.
-3. Edit the new entry's `title` and `description`.
+3. Edit the new entry's `title` and `description`. To link the gallery to its event, add the event's slug as `eventSlug`; the gallery then links to the event, and the event page shows the gallery cover.
 
 The folder name becomes the URL: `/galeria/<slug>`.
 

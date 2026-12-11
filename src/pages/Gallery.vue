@@ -3,6 +3,9 @@
         <div class="gallery-intro">
             <h1>{{ gallery?.title }}</h1>
             <p v-if="gallery?.description" v-html="gallery.description" class="gallery-description"></p>
+            <RouterLink v-if="event" :to="`/wydarzenie/${event.slug}`" class="event-link">
+                Zobacz wydarzenie: {{ event.name }}
+            </RouterLink>
         </div>
 
         <div v-if="gallery?.images?.length" class="gallery-grid">
@@ -39,6 +42,7 @@ import galleries from "@/data/galleries.json";
 import Picture from "@/components/utilities/Picture.vue";
 import { getGalleryResponsiveImage } from "@/assets/images/responsiveGallery";
 import { usePageSeo } from "@/composables/usePageSeo";
+import { events } from "@/helpers/events";
 import VueEasyLightbox from "vue-easy-lightbox";
 
 const props = defineProps({
@@ -46,6 +50,10 @@ const props = defineProps({
 });
 
 const gallery = computed(() => galleries.find((item) => item.slug === props.slug));
+const event = computed(() => {
+    const eventSlug = gallery.value?.eventSlug;
+    return eventSlug ? events.find((item) => item.slug === eventSlug) : null;
+});
 const lightboxVisible = ref(false);
 const lightboxIndex = ref(0);
 const lightboxImages = computed(() => (gallery.value?.images ?? []).map((src) => getGalleryResponsiveImage(src).src));
@@ -71,6 +79,11 @@ const openLightbox = (index) => {
 
 .gallery-description {
     max-width: unset;
+}
+
+.event-link {
+    display: inline-block;
+    margin-top: 0.5rem;
 }
 
 .gallery-grid {

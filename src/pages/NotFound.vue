@@ -15,6 +15,7 @@ usePageSeo({
     title: "404 - Nie znaleziono strony | Minotur",
     description: "Strona, której szukasz, nie istnieje lub została przeniesiona.",
     robots: "noindex, nofollow",
+    canonical: false,
 });
 </script>
 

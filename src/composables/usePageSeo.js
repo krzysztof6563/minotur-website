@@ -16,22 +16,27 @@ function absoluteUrl(path = "/") {
     return new URL(path, SITE_URL).toString();
 }
 
-export function usePageSeo({ title, description, path = "/", image = DEFAULT_IMAGE, type = "website", robots } = {}) {
+export function usePageSeo({
+    title,
+    description,
+    path = "/",
+    image = DEFAULT_IMAGE,
+    type = "website",
+    robots,
+    canonical = true,
+} = {}) {
     useHead(() => {
         const resolvedTitle = resolveValue(title) ?? DEFAULT_TITLE;
         const resolvedDescription = stripHtml(resolveValue(description) ?? DEFAULT_DESCRIPTION);
         const resolvedPath = resolveValue(path) ?? "/";
         const resolvedImage = absoluteUrl(resolveValue(image) ?? DEFAULT_IMAGE);
         const canonicalUrl = absoluteUrl(resolvedPath);
+        const canonicalLinks = canonical ? [{ rel: "canonical", href: canonicalUrl }] : [];
+        const canonicalMeta = canonical ? [{ property: "og:url", content: canonicalUrl }] : [];
 
         return {
             title: resolvedTitle,
-            link: [
-                {
-                    rel: "canonical",
-                    href: canonicalUrl,
-                },
-            ],
+            link: canonicalLinks,
             meta: [
                 {
                     name: "description",
@@ -49,10 +54,7 @@ export function usePageSeo({ title, description, path = "/", image = DEFAULT_IMA
                     property: "og:description",
                     content: resolvedDescription,
                 },
-                {
-                    property: "og:url",
-                    content: canonicalUrl,
-                },
+                ...canonicalMeta,
                 {
                     property: "og:type",
                     content: type,

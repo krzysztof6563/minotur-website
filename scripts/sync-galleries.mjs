@@ -13,6 +13,8 @@ const galleryImageBasePath = "/assets/images/galleries";
 const imageExtension = ".webp";
 const convertibleExtensions = new Set([".jpg", ".jpeg", ".png", ".avif", ".gif", ".tif", ".tiff"]);
 const acronymMap = new Map([["rpg", "RPG"]]);
+const maxDimension = 1600;
+const webpQuality = 75;
 
 function formatTitleFromSlug(slug) {
     const parts = slug
@@ -37,6 +39,24 @@ function formatTitleFromSlug(slug) {
         .join(" ");
 }
 
+async function optimizeExistingWebp(filePath) {
+    const metadata = await sharp(filePath).metadata();
+    const longestSide = Math.max(metadata.width ?? 0, metadata.height ?? 0);
+
+    if (longestSide <= maxDimension) {
+        return false;
+    }
+
+    const optimized = await sharp(filePath)
+        .rotate()
+        .resize({ width: maxDimension, height: maxDimension, fit: "inside", withoutEnlargement: true })
+        .webp({ quality: webpQuality })
+        .toBuffer();
+
+    await writeFile(filePath, optimized);
+    return true;
+}
+
 async function scanGalleryFolder(folderName) {
     const folderPath = path.join(galleriesDirPath, folderName);
     const entries = (await readdir(folderPath, { withFileTypes: true }))
@@ -46,6 +66,7 @@ async function scanGalleryFolder(folderName) {
 
     const webpFiles = new Set(entries.filter((fileName) => path.extname(fileName).toLowerCase() === imageExtension));
     let convertedCount = 0;
+    let optimizedCount = 0;
     const skipped = [];
     const unsupported = [];
 
@@ -53,6 +74,9 @@ async function scanGalleryFolder(folderName) {
         const extension = path.extname(fileName).toLowerCase();
 
         if (extension === imageExtension) {
+            if (await optimizeExistingWebp(path.join(folderPath, fileName))) {
+                optimizedCount += 1;
+            }
             continue;
         }
 
@@ -70,8 +94,8 @@ async function scanGalleryFolder(folderName) {
 
         await sharp(path.join(folderPath, fileName))
             .rotate()
-            .resize({ width: 2000, height: 2000, fit: "inside", withoutEnlargement: true })
-            .webp({ quality: 80 })
+            .resize({ width: maxDimension, height: maxDimension, fit: "inside", withoutEnlargement: true })
+            .webp({ quality: webpQuality })
             .toFile(path.join(folderPath, targetName));
 
         webpFiles.add(targetName);
@@ -82,7 +106,7 @@ async function scanGalleryFolder(folderName) {
         .sort((left, right) => left.localeCompare(right, undefined, { numeric: true }))
         .map((fileName) => `${galleryImageBasePath}/${folderName}/${fileName}`);
 
-    return { images, convertedCount, skipped, unsupported };
+    return { images, convertedCount, optimizedCount, skipped, unsupported };
 }
 
 function mergeGalleryImages(existingImages, folderImages) {
@@ -150,6 +174,7 @@ async function main() {
 
     const scans = new Map();
     let convertedTotal = 0;
+    let optimizedTotal = 0;
     const skipped = [];
     const unsupported = [];
 
@@ -160,6 +185,10 @@ async function main() {
         if (scan.convertedCount > 0) {
             console.log(`Converted ${scan.convertedCount} image(s) to .webp in ${folderName}.`);
             convertedTotal += scan.convertedCount;
+        }
+        if (scan.optimizedCount > 0) {
+            console.log(`Optimized ${scan.optimizedCount} oversized image(s) in ${folderName}.`);
+            optimizedTotal += scan.optimizedCount;
         }
         skipped.push(...scan.skipped.map((fileName) => `${folderName}/${fileName}`));
         unsupported.push(...scan.unsupported.map((fileName) => `${folderName}/${fileName}`));
@@ -211,8 +240,12 @@ async function main() {
         console.log(`Refreshed image list for: ${changedGalleries.join(", ")}.`);
     }
 
-    if (!hasChanges && convertedTotal === 0) {
+    if (!hasChanges && convertedTotal === 0 && optimizedTotal === 0) {
         console.log("No changes.");
+    }
+
+    if (optimizedTotal > 0) {
+        console.log(`Shrunk ${optimizedTotal} image(s) to a ${maxDimension} px long edge.`);
     }
 
     if (skipped.length > 0) {

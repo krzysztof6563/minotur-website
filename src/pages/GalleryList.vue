@@ -9,6 +9,7 @@
                         v-if="gallery.images?.length"
                         :src="gallery.images[0]"
                         :alt="gallery.title"
+                        :resolver="getGalleryResponsiveImage"
                         class="gallery-card-image w-100"
                         sizes="(min-width: 1200px) 33vw, (min-width: 768px) 50vw, 100vw"
                     />
@@ -25,6 +26,7 @@
 <script setup>
 import galleriesData from "@/data/galleries.json";
 import Picture from "@/components/utilities/Picture.vue";
+import { getGalleryResponsiveImage } from "@/assets/images/responsiveGallery";
 import { usePageSeo } from "@/composables/usePageSeo";
 import { ref } from "vue";
 

@@ -45,7 +45,7 @@ const upcomingEvents = (() => {
         return now < cutoff;
     });
 
-    return filteredEvents.sort((a, b) => new Date(a.date) - new Date(b.date));
+    return filteredEvents.sort((a, b) => parseEventDate(a.date) - parseEventDate(b.date));
 })();
 
 export { events, upcomingEvents, getEventTypeNameAndEmoji, parseEventDate, formatEventDate };

@@ -1,18 +1,8 @@
 <template>
     <section class="not-found">
-        <div
-            class="container"
-            style="
-                text-align: center;
-                padding-block: 4rem;
-                display: flex;
-                align-items: center;
-                flex-direction: column;
-                height: 100%;
-            "
-        >
+        <div class="container">
             <h1>404</h1>
-            <p style="text-align: center">Nie znaleziono strony.</p>
+            <p>Nie znaleziono strony.</p>
             <RouterLink to="/">Wróć na stronę główną</RouterLink>
         </div>
     </section>
@@ -27,3 +17,14 @@ usePageSeo({
     robots: "noindex, nofollow",
 });
 </script>
+
+<style lang="scss" scoped>
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    padding-block: 4rem;
+    text-align: center;
+}
+</style>

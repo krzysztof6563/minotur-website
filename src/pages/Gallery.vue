@@ -1,8 +1,8 @@
 <template>
     <section class="container section-pad start">
-        <div style="margin-bottom: 4rem">
+        <div class="gallery-intro">
             <h1>{{ gallery?.title }}</h1>
-            <p v-if="gallery?.description" v-html="gallery.description" style="max-width: unset"></p>
+            <p v-if="gallery?.description" v-html="gallery.description" class="gallery-description"></p>
         </div>
 
         <div v-if="gallery?.images?.length" class="gallery-grid">
@@ -29,9 +29,7 @@
             :imgs="lightboxImages"
             :index="lightboxIndex"
             @hide="lightboxVisible = false"
-        >
-            <template #toolbar></template>
-        </VueEasyLightbox>
+        />
     </section>
 </template>
 
@@ -67,12 +65,12 @@ const openLightbox = (index) => {
 </script>
 
 <style lang="scss" scoped>
-.gallery-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 2rem;
-    margin-bottom: 2rem;
+.gallery-intro {
+    margin-bottom: 4rem;
+}
+
+.gallery-description {
+    max-width: unset;
 }
 
 .gallery-grid {

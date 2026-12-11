@@ -11,11 +11,9 @@
         <div class="overlay">
             <div class="bottom-wrap">
                 <div class="hero-text">
-                    <h1 style="color: white">
+                    <h1>
                         Minotur <br />
-                        <span style="text-transform: lowercase; font-size: 0.8em">
-                            Chojnickie Stowarzyszenie Fantastyki i Popkultury
-                        </span>
+                        <span class="hero-subtitle">Chojnickie Stowarzyszenie Fantastyki i Popkultury</span>
                     </h1>
                 </div>
             </div>
@@ -70,6 +68,17 @@ import Picture from "./utilities/Picture.vue";
             h1::first-line {
                 font-size: 1.75em;
             }
+        }
+    }
+
+    .hero-text {
+        h1 {
+            color: white;
+        }
+
+        .hero-subtitle {
+            text-transform: lowercase;
+            font-size: 0.8em;
         }
     }
 }

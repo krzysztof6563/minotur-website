@@ -5,18 +5,18 @@
             <div class="grid-2x">
                 <div class="list" v-if="upcomingEvents.length > 0">
                     <div class="event" v-for="event in upcomingEvents" :key="event.name">
-                        <RouterLink :to="`/wydarzenie/${event.slug}`" style="text-decoration: none; color: inherit">
-                            <h3 style="margin-top: 0">{{ event.name }}</h3>
+                        <RouterLink :to="`/wydarzenie/${event.slug}`">
+                            <h3>{{ event.name }}</h3>
                         </RouterLink>
                         <EventTable :event="event" />
                         <EventChips :event="event" />
                     </div>
                 </div>
                 <div class="empty" v-else>
-                    <h3 style="margin-top: 0">Brak aktualnie zaplanowanych wydarzeń</h3>
+                    <h3>Brak aktualnie zaplanowanych wydarzeń</h3>
                 </div>
-                <div class="calendar" style="position: relative">
-                    <div ref="calendarAnchor" class="calendar-wrap" style="position: sticky; top: 2rem">
+                <div class="calendar">
+                    <div ref="calendarAnchor" class="calendar-wrap">
                         <EventCalendar v-if="showCalendar" />
                     </div>
                 </div>
@@ -71,6 +71,11 @@ onBeforeUnmount(() => {
     }
 }
 
+.list h3,
+.empty h3 {
+    margin-top: 0;
+}
+
 .list {
     display: flex;
     flex-direction: column;
@@ -87,11 +92,23 @@ onBeforeUnmount(() => {
     border: 1px solid var(--accent-lighter);
     border-radius: var(--border-radius);
     padding: 1rem;
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
 }
 
 .calendar {
+    position: relative;
+
     @media screen and (max-width: 576px) {
         display: none;
     }
+}
+
+.calendar-wrap {
+    position: sticky;
+    top: 2rem;
 }
 </style>

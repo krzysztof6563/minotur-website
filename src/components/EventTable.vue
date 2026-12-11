@@ -51,11 +51,9 @@
 <script setup>
 import { getEventTypeNameAndEmoji, formatEventDate } from "../helpers/events";
 
-const props = defineProps({
+defineProps({
     event: Object,
 });
-
-const event = props.event;
 </script>
 
 <style lang="scss" scoped>

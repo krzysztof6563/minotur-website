@@ -35,9 +35,13 @@
 
                     <p style="color: white">Pobierz dokumenty:</p>
                     <div class="buttons" style="display: flex; flex-wrap: wrap; gap: 1rem">
-                        <a class="btn btn-primary" :href="statueLink" target="_blank">regulamin stowarzyszenia</a>
+                        <a class="btn btn-primary" :href="statueLink" target="_blank" rel="noopener noreferrer"
+                            >regulamin stowarzyszenia</a
+                        >
                         <a class="btn btn-primary" :href="declarationLink">deklaracja członkowska</a>
-                        <a class="btn btn-primary" :href="rodoLink" target="_blank">klauzula RODO</a>
+                        <a class="btn btn-primary" :href="rodoLink" target="_blank" rel="noopener noreferrer"
+                            >klauzula RODO</a
+                        >
                     </div>
                 </div>
             </div>

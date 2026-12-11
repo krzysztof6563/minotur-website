@@ -24,10 +24,20 @@
                         je odkryć.
                     </p>
                     <div class="d-flex logos">
-                        <a href="https://www.facebook.com/minotur.chojnice" target="_blank" aria-label="Facebook">
+                        <a
+                            href="https://www.facebook.com/minotur.chojnice"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Facebook"
+                        >
                             <img :src="facebookSVG" alt="Facebook" />
                         </a>
-                        <a href="https://www.instagram.com/minotur.chojnice" target="_blank" aria-label="Instagram">
+                        <a
+                            href="https://www.instagram.com/minotur.chojnice"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Instagram"
+                        >
                             <img :src="instagramSVG" alt="Instagram" />
                         </a>
                     </div>

@@ -24,6 +24,7 @@ All copy is in Polish, with per-page metadata, JSON-LD, a generated sitemap and 
 | Images     | `vite-imagetools` + `sharp` for `.webp` conversion |
 | Galleries  | `vue-easy-lightbox`                                |
 | Formatting | Prettier, checked in CI                            |
+| Tests      | `node --test`, run in CI                           |
 | Local dev  | Docker Compose + `make`                            |
 
 ## Getting started
@@ -46,6 +47,8 @@ Rerun `make install` after `package.json` changes. Run `make` (or `make help`) t
 | `make help`           | List available targets                                       |
 | `make install`        | Build the image and install dependencies                     |
 | `make dev`            | Run the dev server at http://localhost:5173                  |
+| `make test`           | Run the unit tests                                           |
+| `make validate-data`  | Validate `events.json` and `galleries.json`                  |
 | `make format`         | Format source files with Prettier                            |
 | `make new-event`      | Add an event to `src/data/events.json`                       |
 | `make sync-galleries` | Convert gallery photos to `.webp` and update the image index |
@@ -64,6 +67,8 @@ Run `make new-event` and answer the prompts.
 The script asks for the same fields — name, slug, type, date, location and address, link, tags and description — then inserts the validated entry at the top of `src/data/events.json`.
 
 Edit the file afterwards to refine the description or tags.
+
+Run `make validate-data` after editing by hand — it checks required fields, slugs, dates, event types and gallery image paths, and CI runs the same check.
 
 The event page lives at `/wydarzenie/<slug>`.
 
@@ -84,7 +89,7 @@ Re-running the script keeps the existing order, swaps non-webp entries for their
 ```text
 .
 ├── public/          # served as-is: CNAME, favicon, OG image, robots.txt
-├── scripts/         # event helper, gallery sync, sitemap generator
+├── scripts/         # data validation, event helper, gallery sync, sitemap generator
 ├── src/
 │   ├── assets/      # logo, fonts, photos
 │   ├── components/  # UI building blocks
@@ -92,6 +97,7 @@ Re-running the script keeps the existing order, swaps non-webp entries for their
 │   ├── pages/       # route views
 │   ├── router/      # routes generated from the data files
 │   └── style.scss   # global styles
+├── test/            # unit tests, run with node --test
 ├── Makefile         # developer shortcuts
 └── vite.config.js
 ```
@@ -100,7 +106,7 @@ Re-running the script keeps the existing order, swaps non-webp entries for their
 
 Pushing to `main` triggers GitHub Actions:
 
-- **CI** (`ci.yml`) checks formatting with `npm run format:check`.
+- **CI** (`ci.yml`) validates the JSON data, runs the unit tests and checks formatting with `npm run format:check`.
 - **Deploy** (`pages.yml`) runs `npm run build` — `vite-ssg` prerendering plus `sitemap.xml` generation — and publishes `dist/` to GitHub Pages.
 
 The custom domain comes from `public/CNAME` (`minotur.pl`), and `public/robots.txt` points crawlers at the generated sitemap.

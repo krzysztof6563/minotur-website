@@ -1,48 +1,7 @@
 import eventsData from "../data/events.json" with { type: "json" };
+import { getEventTypeNameAndEmoji } from "./eventTypes.js";
 
 const events = eventsData;
-
-const getEventTypeNameAndEmoji = (event) => {
-    let name = "";
-    let emoji = "";
-
-    switch (event.type) {
-        case "rpg":
-            name = "RPG";
-            emoji = "🎲";
-            break;
-
-        case "video-games":
-            name = "Gry cyfrowe";
-            emoji = "🎮";
-            break;
-
-        case "prel":
-            name = "Spotkanie";
-            emoji = "🗒️";
-            break;
-
-        case "larp":
-            name = "LARP";
-            emoji = "🎭";
-            break;
-
-        case "other":
-            name = "Inne";
-            emoji = "🃏";
-            break;
-
-        default:
-            name = "Wydarzenie";
-            emoji = "📌";
-    }
-
-    return {
-        name: name,
-        emoji: emoji,
-    };
-};
-
 const EVENT_TIME_ZONE = "Europe/Warsaw";
 const EVENT_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})$/;
 const eventDatePartsFormatter = new Intl.DateTimeFormat("en-US", {
@@ -95,15 +54,15 @@ const formatEventDate = (dateString) =>
         timeStyle: "short",
     });
 
-const upcomingEvents = (() => {
-    const now = new Date();
-    const filteredEvents = eventsData.filter((event) => {
-        const cutoff = parseEventDate(event.date);
-        cutoff.setDate(cutoff.getDate() + 1);
-        return now < cutoff;
-    });
+const getUpcomingEvents = (eventList, now = new Date()) =>
+    eventList
+        .filter((event) => {
+            const cutoff = parseEventDate(event.date);
+            cutoff.setDate(cutoff.getDate() + 1);
+            return now < cutoff;
+        })
+        .sort((a, b) => parseEventDate(a.date) - parseEventDate(b.date));
 
-    return filteredEvents.sort((a, b) => parseEventDate(a.date) - parseEventDate(b.date));
-})();
+const upcomingEvents = getUpcomingEvents(eventsData);
 
-export { events, upcomingEvents, getEventTypeNameAndEmoji, parseEventDate, formatEventDate };
+export { events, upcomingEvents, getEventTypeNameAndEmoji, parseEventDate, formatEventDate, getUpcomingEvents };

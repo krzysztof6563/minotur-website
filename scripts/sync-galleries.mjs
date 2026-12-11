@@ -3,6 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
+import { formatTitleFromSlug, imageExtension, mergeGalleryImages } from "./lib/galleries.mjs";
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, "..");
@@ -10,34 +12,9 @@ const galleriesJsonPath = path.join(rootDir, "src/data/galleries.json");
 const galleriesDirPath = path.join(rootDir, "src/assets/images/galleries");
 const galleryImageBasePath = "/assets/images/galleries";
 
-const imageExtension = ".webp";
 const convertibleExtensions = new Set([".jpg", ".jpeg", ".png", ".avif", ".gif", ".tif", ".tiff"]);
-const acronymMap = new Map([["rpg", "RPG"]]);
 const maxDimension = 1600;
 const webpQuality = 75;
-
-function formatTitleFromSlug(slug) {
-    const parts = slug
-        .split(/[-_]+/)
-        .filter(Boolean)
-        .map((part) => part.trim());
-
-    return parts
-        .map((part, index) => {
-            if (/^\d+$/.test(part) && index === parts.length - 1) {
-                return `#${part}`;
-            }
-
-            const acronym = acronymMap.get(part.toLowerCase());
-
-            if (acronym) {
-                return acronym;
-            }
-
-            return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
-        })
-        .join(" ");
-}
 
 async function optimizeExistingWebp(filePath) {
     const metadata = await sharp(filePath).metadata();
@@ -107,39 +84,6 @@ async function scanGalleryFolder(folderName) {
         .map((fileName) => `${galleryImageBasePath}/${folderName}/${fileName}`);
 
     return { images, convertedCount, optimizedCount, skipped, unsupported };
-}
-
-function mergeGalleryImages(existingImages, folderImages) {
-    const available = new Set(folderImages);
-    const existing = new Set(existingImages);
-    const merged = [];
-
-    for (const image of existingImages) {
-        if (available.has(image)) {
-            merged.push(image);
-            continue;
-        }
-
-        const extension = path.extname(image).toLowerCase();
-
-        if (extension !== imageExtension) {
-            const twin = `${image.slice(0, -extension.length)}${imageExtension}`;
-
-            if (available.has(twin) && !existing.has(twin)) {
-                merged.push(twin);
-            }
-        }
-    }
-
-    const seen = new Set(merged);
-
-    for (const image of folderImages) {
-        if (!seen.has(image)) {
-            merged.push(image);
-        }
-    }
-
-    return merged;
 }
 
 async function getFolderTimestamp(folderName) {

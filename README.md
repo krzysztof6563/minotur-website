@@ -1,36 +1,112 @@
-# minotur.pl
+<p align="center">
+    <img src=".github/assets/minotur.png" width="200" alt="Minotur — Chojnickie Stowarzyszenie Fantastyki i Popkultury" />
+</p>
 
-## Development
+<h1 align="center">minotur.pl</h1>
 
-Install `docker` with `compose`.
-Then use the `Makefile` targets:
+<p align="center">
+    <a href="https://github.com/krzysztof6563/minotur-website/actions/workflows/pages.yml"><img src="https://github.com/krzysztof6563/minotur-website/actions/workflows/pages.yml/badge.svg" alt="Deploy to GitHub Pages" /></a>
+    <a href="https://github.com/krzysztof6563/minotur-website/actions/workflows/ci.yml"><img src="https://github.com/krzysztof6563/minotur-website/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+</p>
 
-- `make install` — build the image and install dependencies (rerun after `package.json` changes)
-- `make dev` — dev server at http://localhost:5173
-- `make new-event` — add an event interactively
-- `make sync-galleries` — convert gallery images to `.webp` and regenerate `src/data/galleries.json`
-- `make format` — format source files with Prettier
-- `make format-check` — verify formatting without changing files
-- `make clean` — remove `dist`, containers and the `node_modules` volume
+A statically prerendered site: a landing page with upcoming events, a calendar, event and gallery pages, plus the info and contact sections.
+
+All copy is in Polish, with per-page metadata, JSON-LD, a generated sitemap and a prerendered `404`.
+
+## Tech stack
+
+| Layer      | Choice                                             |
+| ---------- | -------------------------------------------------- |
+| Framework  | Vue 3 (`<script setup>`) + Vue Router              |
+| Build      | Vite with `vite-ssg` static prerendering           |
+| Styling    | SCSS, self-hosted fonts                            |
+| Events     | FullCalendar                                       |
+| Images     | `vite-imagetools` + `sharp` for `.webp` conversion |
+| Galleries  | `vue-easy-lightbox`                                |
+| Formatting | Prettier, checked in CI                            |
+| Local dev  | Docker Compose + `make`                            |
+
+## Getting started
+
+You only need Docker with Compose.
+
+```bash
+make install   # build the image and install dependencies
+make dev       # http://localhost:5173
+```
+
+The first start takes a while while the image builds; wait for Vite's "ready" line before opening the URL.
+
+Rerun `make install` after `package.json` changes. Run `make` (or `make help`) to list every target.
+
+### Make targets
+
+| Target                | What it does                                                 |
+| --------------------- | ------------------------------------------------------------ |
+| `make help`           | List available targets                                       |
+| `make install`        | Build the image and install dependencies                     |
+| `make dev`            | Run the dev server at http://localhost:5173                  |
+| `make format`         | Format source files with Prettier                            |
+| `make new-event`      | Add an event to `src/data/events.json`                       |
+| `make sync-galleries` | Convert gallery photos to `.webp` and update the image index |
+| `make clean`          | Remove `dist`, the containers and the `node_modules` volume  |
 
 ## Adding content
 
-### Event
+Events and galleries both live in JSON files in `src/data/`.
+
+Galleries need the local tooling, because the photos have to be converted to `.webp`.
+
+### Events
 
 Run `make new-event` and answer the prompts.
-It appends a correctly shaped entry to `src/data/events.json`;
-edit that file afterwards to refine the description or tags.
 
-### Gallery
+The script asks for the same fields — name, slug, type, date, location and address, link, tags and description — then inserts the validated entry at the top of `src/data/events.json`.
 
-1. Create `src/assets/images/galleries/<slug>/` and drop photos in — any
-   `.jpg`, `.png`, `.avif` or `.gif` is converted to `.webp` automatically.
-2. Run `make sync-galleries`. The folder is added to
-   `src/data/galleries.json` with an auto-generated title and image list.
-3. Edit the new entry's `title` and `description` if needed.
+Edit the file afterwards to refine the description or tags.
+
+The event page lives at `/wydarzenie/<slug>`.
+
+### Galleries
+
+1. Create `src/assets/images/galleries/<slug>/` and drop the photos in.
+2. Run `make sync-galleries`. The script converts `.jpg`, `.jpeg`, `.png`, `.avif`, `.gif`, `.tif` and `.tiff` files to `.webp` (max 1600 px, quality 75) and merges the folder into `src/data/galleries.json` with an auto-generated title and image list.
+3. Edit the new entry's `title` and `description`.
 
 The folder name becomes the URL: `/galeria/<slug>`.
 
+Re-running the script keeps the existing order, swaps non-webp entries for their `.webp` twins and only appends genuinely new photos, so curated entries survive.
+
+`.heic` files have to be converted by hand first.
+
+## Project structure
+
+```text
+.
+├── public/          # served as-is: CNAME, favicon, OG image, robots.txt
+├── scripts/         # event helper, gallery sync, sitemap generator
+├── src/
+│   ├── assets/      # logo, fonts, photos
+│   ├── components/  # UI building blocks
+│   ├── data/        # events.json and galleries.json
+│   ├── pages/       # route views
+│   ├── router/      # routes generated from the data files
+│   └── style.scss   # global styles
+├── Makefile         # developer shortcuts
+└── vite.config.js
+```
+
 ## Deployment
 
-GitHub Actions builds on the runner and publishes to GitHub Pages.
+Pushing to `main` triggers GitHub Actions:
+
+- **CI** (`ci.yml`) checks formatting with `npm run format:check`.
+- **Deploy** (`pages.yml`) runs `npm run build` — `vite-ssg` prerendering plus `sitemap.xml` generation — and publishes `dist/` to GitHub Pages.
+
+The custom domain comes from `public/CNAME` (`minotur.pl`), and `public/robots.txt` points crawlers at the generated sitemap.
+
+No manual build step is needed for deployment.
+
+---
+
+Live site: [minotur.pl](https://minotur.pl) · [Facebook](https://www.facebook.com/minotur.chojnice) · [Instagram](https://www.instagram.com/minotur.chojnice)

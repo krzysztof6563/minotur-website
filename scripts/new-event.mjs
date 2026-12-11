@@ -168,6 +168,7 @@ async function run() {
         console.log(`Added event "${name}" (${event.slug}).`);
         console.log(`Page: /wydarzenie/${event.slug}`);
         console.log(`Edit src/data/events.json to refine the description or tags.`);
+        console.log(`Run \`make og\` to generate the share image for this event.`);
     } finally {
         rl?.close();
     }

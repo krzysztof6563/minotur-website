@@ -29,11 +29,11 @@
 
 <script setup>
 import { useHead } from "@unhead/vue";
-import { getGalleryResponsiveImage } from "@/assets/images/responsiveGallery";
 import { seoDefaults, usePageSeo } from "@/composables/usePageSeo";
 import { stripHtml } from "@/helpers/text.js";
 import EventTable from "../components/EventTable.vue";
 import EventChips from "../components/EventChips.vue";
+import ogImages from "../data/og-images.json";
 import { events, isEventPast, parseEventDate } from "../helpers/events";
 import { getGalleriesForEvent } from "../helpers/galleries";
 
@@ -45,11 +45,9 @@ const event = events.find((el) => el.slug === props.slug);
 const eventUrl = `${seoDefaults.siteUrl}/wydarzenie/${props.slug}`;
 const fallbackDescription = "Szczegóły wydarzenia organizowanego przez stowarzyszenie Minotur w Chojnicach.";
 const linkedGalleries = event ? getGalleriesForEvent(event.slug) : [];
-const coverSrc = linkedGalleries[0]?.images?.[0];
-const coverImageUrl = new URL(
-    coverSrc ? getGalleryResponsiveImage(coverSrc).src : seoDefaults.defaultImage,
-    seoDefaults.siteUrl,
-).toString();
+const socialImageUrl = ogImages.includes(props.slug)
+    ? `${seoDefaults.siteUrl}/og/events/${props.slug}.png`
+    : seoDefaults.defaultImage;
 const eventIsPast = event ? isEventPast(event) : false;
 const eventJsonLd = event
     ? {
@@ -61,7 +59,7 @@ const eventJsonLd = event
           eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
           eventStatus: "https://schema.org/EventScheduled",
           description: stripHtml(event.description),
-          image: coverImageUrl,
+          image: socialImageUrl,
           url: eventUrl,
           location: {
               "@type": "Place",
@@ -82,7 +80,7 @@ usePageSeo({
     description: event?.description ?? fallbackDescription,
     path: `/wydarzenie/${props.slug}`,
     type: "article",
-    image: coverImageUrl,
+    image: socialImageUrl,
     robots: eventIsPast ? "noindex, follow" : undefined,
 });
 

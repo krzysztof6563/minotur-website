@@ -53,6 +53,8 @@ Rerun `make install` after `package.json` changes. Dependencies are reinstalled 
 | `make format`         | Format source files with Prettier                             |
 | `make new-event`      | Add an event to `src/data/events.json`                        |
 | `make sync-galleries` | Convert gallery photos to `.webp` and update the image index  |
+| `make og`             | Regenerate the Open Graph image for the site and every event  |
+| `make icons`          | Regenerate favicons, app icons and `site.webmanifest`         |
 | `make clean`          | Remove `dist`, the containers and the `node_modules` volume   |
 
 ## ✍️ Adding content
@@ -73,6 +75,16 @@ Run `make validate-data` after editing by hand — it checks required fields, sl
 
 The event page lives at `/wydarzenie/<slug>`. Past events are listed at `/wydarzenia/archiwum`; their pages stay reachable but are marked `noindex` for search engines.
 
+### Share images
+
+`public/og-image.png` is the link preview for the site; every event also gets its own card built from its name, type, date, place and a description snippet.
+
+Run `make og` after adding or editing an event. The script renders `public/og-image.png` and `public/og/events/<slug>.png`, then rewrites `src/data/og-images.json` — that list is what the event page uses to pick its preview image, falling back to the site image when a card is missing.
+
+Commit the generated PNGs and the JSON. Text is converted to vector outlines, so the output does not depend on fonts installed on the machine.
+
+`make icons` regenerates `favicon.ico`, `favicon.png`, `apple-touch-icon.png`, the 192/512 PWA icons and `site.webmanifest` from `src/assets/logo.svg`.
+
 ### Galleries
 
 1. Create `src/assets/images/galleries/<slug>/` and drop the photos in.
@@ -91,8 +103,8 @@ Commit both the converted `.webp` files and `src/data/galleries.json`; CI fails 
 
 ```text
 .
-├── public/          # served as-is: CNAME, favicon, OG image
-├── scripts/         # data validation, event helper, gallery sync, sitemap + robots generator
+├── public/          # served as-is: CNAME, icons, og-image.png, og/events/
+├── scripts/         # data validation, event helper, gallery sync, OG/icons, sitemap + robots
 ├── src/
 │   ├── assets/      # logo, fonts, photos
 │   ├── components/  # UI building blocks

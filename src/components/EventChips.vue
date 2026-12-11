@@ -1,15 +1,13 @@
 <template>
-    <div class="chip-wrap" v-if="event.hasOwnProperty('tags') && Array.isArray(event.tags)">
+    <div class="chip-wrap" v-if="Array.isArray(event.tags)">
         <div class="chip" v-for="tag in event.tags">{{ tag }}</div>
     </div>
 </template>
 
 <script setup>
-const props = defineProps({
+defineProps({
     event: Object,
 });
-
-const event = props.event;
 </script>
 
 <style lang="scss" scoped>

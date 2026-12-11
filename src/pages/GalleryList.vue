@@ -10,12 +10,12 @@
                         :src="gallery.images[0]"
                         :alt="gallery.title"
                         :resolver="getGalleryResponsiveImage"
-                        class="gallery-card-image w-100"
+                        class="w-100"
                         sizes="(min-width: 1200px) 33vw, (min-width: 768px) 50vw, 100vw"
                     />
-                    <div class="gallery-card-body" style="height: auto; display: flex; flex-direction: column">
+                    <div class="gallery-card-body">
                         <h2>{{ gallery.title }}</h2>
-                        <p v-if="gallery.description" v-html="gallery.description" style="margin-top: auto"></p>
+                        <p v-if="gallery.description" v-html="gallery.description"></p>
                     </div>
                 </RouterLink>
             </article>
@@ -24,13 +24,10 @@
 </template>
 
 <script setup>
-import galleriesData from "@/data/galleries.json";
+import galleries from "@/data/galleries.json";
 import Picture from "@/components/utilities/Picture.vue";
 import { getGalleryResponsiveImage } from "@/assets/images/responsiveGallery";
 import { usePageSeo } from "@/composables/usePageSeo";
-import { ref } from "vue";
-
-let galleries = ref(galleriesData);
 
 usePageSeo({
     title: "Galerie wydarzeń - Minotur",
@@ -39,21 +36,7 @@ usePageSeo({
 });
 </script>
 
-<style lang="scss">
-.gallery-list-grid {
-    img {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 3/2;
-        object-fit: cover;
-    }
-}
-</style>
 <style lang="scss" scoped>
-.gallery-list-header {
-    margin-bottom: 2rem;
-}
-
 .gallery-list-grid {
     display: grid;
     gap: 1.5rem;
@@ -67,9 +50,11 @@ usePageSeo({
         grid-template-columns: 1fr 1fr 1fr;
     }
 
-    img {
+    :deep(img) {
         width: 100%;
         height: auto;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
     }
 }
 
@@ -86,14 +71,14 @@ usePageSeo({
     text-decoration: none;
 }
 
-.gallery-card-image {
-    width: 100%;
-    height: auto;
-}
-
 .gallery-card-body {
     padding: 1.5rem;
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 0.5rem;
+
+    p {
+        margin-top: auto;
+    }
 }
 </style>

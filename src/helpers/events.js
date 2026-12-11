@@ -26,6 +26,15 @@ const getEventTypeNameAndEmoji = (event) => {
             name = "LARP";
             emoji = "🎭";
             break;
+
+        case "other":
+            name = "Inne";
+            emoji = "🃏";
+            break;
+
+        default:
+            name = "Wydarzenie";
+            emoji = "📌";
     }
 
     return {

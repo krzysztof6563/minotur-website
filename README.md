@@ -5,10 +5,6 @@
 <h1 align="center">minotur.pl</h1>
 
 <p align="center">
-    Website of <strong>Minotur</strong> – Chojnickie Stowarzyszenie Fantastyki i Popkultury
-</p>
-
-<p align="center">
     <a href="https://github.com/krzysztof6563/minotur-website/actions/workflows/pages.yml"><img src="https://github.com/krzysztof6563/minotur-website/actions/workflows/pages.yml/badge.svg" alt="Deploy to GitHub Pages" /></a>
     <a href="https://github.com/krzysztof6563/minotur-website/actions/workflows/ci.yml"><img src="https://github.com/krzysztof6563/minotur-website/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
 </p>

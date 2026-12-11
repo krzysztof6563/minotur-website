@@ -15,7 +15,7 @@ function absoluteUrl(path = "/") {
     return new URL(path, SITE_URL).toString();
 }
 
-function stripHtml(value = "") {
+export function stripHtml(value = "") {
     return value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 

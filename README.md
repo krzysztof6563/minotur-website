@@ -52,38 +52,15 @@ Rerun `make install` after `package.json` changes. Run `make` (or `make help`) t
 ## Adding content
 
 Events and galleries both live in JSON files in `src/data/`.
-Events can also be added from the GitHub website; galleries need the local tooling, because the photos have to be converted to `.webp`.
+Galleries need the local tooling, because the photos have to be converted to `.webp`.
 
 ### Events
-
-#### From the GitHub website
-
-No Docker or local checkout is needed, so this works from a phone browser.
-
-1. Open [`src/data/events.json`](src/data/events.json) on GitHub and click the pencil icon.
-2. Copy an existing entry, paste it anywhere in the list and edit it — the site sorts events by date, so the position in the file does not matter.
-3. Commit to `main`.
-
-Fields:
-
-- `slug` — URL segment, lowercase with hyphens, must be unique;
-- `name`, `location`, `address`;
-- `date` — `"YYYY-MM-DD HH:MM"`, Warsaw time;
-- `eventLink` — URL or `null`;
-- `type` — `rpg`, `video-games`, `prel`, `larp` or `other`;
-- `description` — HTML, e.g. `<p>…</p>`;
-- `tags` — list of strings.
-
-`src/data` is excluded from Prettier, so indentation does not matter, but the file must stay valid JSON (quotes, commas).
-If a deploy fails, check the Actions tab — the previously deployed version stays live.
-
-#### Locally
 
 Run `make new-event` and answer the prompts.
 The script asks for the same fields — name, slug, type, date, location and address (prefilled with Komnata Kości), link, tags and description — then inserts the validated entry at the top of `src/data/events.json`.
 Edit the file afterwards to refine the description or tags.
 
-Either way, the event page lives at `/wydarzenie/<slug>`.
+The event page lives at `/wydarzenie/<slug>`.
 
 ### Galleries
 

@@ -1,7 +1,13 @@
 <template>
     <div class="hero">
-        <Picture src="/assets/images/hero-stowarzyszenie-minotur.webp" alt="Stowarzyszenie Minotur" class="w-100"
-            sizes="100vw" loading="eager" fetchpriority="high" />
+        <Picture
+            src="/assets/images/hero-stowarzyszenie-minotur.webp"
+            alt="Stowarzyszenie Minotur"
+            class="w-100"
+            sizes="100vw"
+            loading="eager"
+            fetchpriority="high"
+        />
         <div class="overlay">
             <div class="bottom-wrap">
                 <div class="hero-text">

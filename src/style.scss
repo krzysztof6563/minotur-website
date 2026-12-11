@@ -224,7 +224,7 @@ table.fc-scrollgrid {
     --radius: 1rem;
     border-radius: var(--radius);
 
-    thead.fc-scrollgrid-section-header>th {
+    thead.fc-scrollgrid-section-header > th {
         border-top-right-radius: var(--radius);
 
         &:last-child {
@@ -281,7 +281,7 @@ img.gallery-img {
     object-fit: cover;
 }
 
-p+ul {
+p + ul {
     margin-top: 0;
 }
 

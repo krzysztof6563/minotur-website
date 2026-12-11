@@ -140,13 +140,13 @@ async function run() {
         const location = args.location ?? (await ask("Location", { fallback: defaults.location }));
         const address = args.address ?? (await ask("Address", { fallback: defaults.address }));
         const eventLink = (args.link ?? (await ask("Event link (optional)", { fallback: "" }))) || null;
-        const tagsInput =
-            args.tags ?? (await ask("Tags (comma separated, optional)", { fallback: "" }));
+        const tagsInput = args.tags ?? (await ask("Tags (comma separated, optional)", { fallback: "" }));
         const tags = tagsInput
             .split(",")
             .map((tag) => tag.trim())
             .filter(Boolean);
-        const description = args.description ?? (await ask("Description (HTML, optional)", { fallback: defaults.description }));
+        const description =
+            args.description ?? (await ask("Description (HTML, optional)", { fallback: defaults.description }));
 
         const event = {
             slug,

@@ -8,7 +8,9 @@
     "build": "vite-ssg build && node scripts/generate-sitemap.mjs",
     "preview": "vite preview",
     "sync:galleries": "node scripts/sync-galleries.mjs",
-    "new:event": "node scripts/new-event.mjs"
+    "new:event": "node scripts/new-event.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@fullcalendar/core": "^6.1.20",
@@ -21,6 +23,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.5",
+    "prettier": "^3.10.2",
     "sass-embedded": "^1.98.0",
     "sharp": "^0.35.6",
     "vite": "^8.0.0",

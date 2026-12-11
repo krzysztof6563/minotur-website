@@ -5,7 +5,7 @@
 <h1 align="center">minotur.pl</h1>
 
 <p align="center">
-    Website of <strong>Minotur</strong> — the Chojnice association for fantasy and pop culture.
+    Website of <strong>Minotur</strong> – Chojnickie Stowarzyszenie Fantastyki i Popkultury
 </p>
 
 <p align="center">

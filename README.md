@@ -108,7 +108,7 @@ Commit both the converted `.webp` files and `src/data/galleries.json`; CI fails 
 
 Pushing to `main` triggers GitHub Actions:
 
-- **CI** (`ci.yml`) validates the JSON data, runs the unit tests and checks formatting with `npm run format:check`.
+- **CI** (`ci.yml`) validates the JSON data, runs the unit tests, checks formatting with `npm run format:check`, and re-runs `sync:galleries`.
 - **Deploy** (`pages.yml`) runs `npm run build` — `vite-ssg` prerendering plus `sitemap.xml` generation — and publishes `dist/` to GitHub Pages.
 
 The custom domain comes from `public/CNAME` (`minotur.pl`), and `public/robots.txt` points crawlers at the generated sitemap.

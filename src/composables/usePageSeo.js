@@ -1,8 +1,7 @@
 import { useHead } from "@unhead/vue";
 import { stripHtml } from "../helpers/text.js";
+import { SITE_NAME, SITE_URL } from "../site.js";
 
-const SITE_NAME = "Stowarzyszenie Minotur";
-const SITE_URL = "https://minotur.pl";
 const DEFAULT_TITLE = "Minotur - RPG, fantasy i popkultura w Chojnicach";
 const DEFAULT_DESCRIPTION =
     "RPG, fantasy i popkultura w Chojnicach. Minotur to społeczność, spotkania i wydarzenia dla ludzi z zajawką - niezależnie od doświadczenia.";

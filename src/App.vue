@@ -3,6 +3,25 @@ import { onMounted, onUnmounted } from "vue";
 import { useHead } from "@unhead/vue";
 import Footer from "./components/global/Footer.vue";
 import Header from "./components/global/Header.vue";
+import { ORGANIZATION_NAME, SITE_NAME, SITE_URL } from "./site.js";
+
+const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: ORGANIZATION_NAME,
+    alternateName: "Minotur",
+    url: SITE_URL,
+    logo: `${SITE_URL}/favicon.png`,
+    sameAs: ["https://www.facebook.com/minotur.chojnice", "https://www.instagram.com/minotur.chojnice"],
+};
+
+const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Minotur",
+    alternateName: SITE_NAME,
+    url: SITE_URL,
+};
 
 const konamiCode = [
     "ArrowUp",
@@ -35,6 +54,18 @@ useHead({
     htmlAttrs: {
         lang: "pl",
     },
+    script: [
+        {
+            key: "organization-jsonld",
+            type: "application/ld+json",
+            textContent: JSON.stringify(organizationJsonLd),
+        },
+        {
+            key: "website-jsonld",
+            type: "application/ld+json",
+            textContent: JSON.stringify(websiteJsonLd),
+        },
+    ],
 });
 
 onMounted(() => {

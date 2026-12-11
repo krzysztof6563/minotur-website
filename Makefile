@@ -5,12 +5,12 @@
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
 
-install: ## Build the image and (re)install dependencies
+install: ## Build the image and sync dependencies if the lockfile changed
 	docker compose build
-	docker compose run --rm dev npm ci
+	docker compose run --rm dev true
 
 dev: ## Start dev server at http://localhost:5173
-	docker compose up dev
+	docker compose up --force-recreate dev
 
 test: ## Run unit tests
 	docker compose run --rm dev npm test

@@ -10,6 +10,7 @@
 </p>
 
 A statically prerendered site: a landing page with upcoming events, a calendar, event and gallery pages, plus the info and contact sections.
+
 All copy is in Polish, with per-page metadata, JSON-LD, a generated sitemap and a prerendered `404`.
 
 ## Tech stack

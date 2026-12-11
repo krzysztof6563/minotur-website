@@ -9,6 +9,8 @@ Then use the `Makefile` targets:
 - `make dev` — dev server at http://localhost:5173
 - `make new-event` — add an event interactively
 - `make sync-galleries` — convert gallery images to `.webp` and regenerate `src/data/galleries.json`
+- `make format` — format source files with Prettier
+- `make format-check` — verify formatting without changing files
 - `make clean` — remove `dist`, containers and the `node_modules` volume
 
 ## Adding content

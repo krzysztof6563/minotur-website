@@ -16,17 +16,13 @@ function absoluteUrl(path = "/") {
 }
 
 export function stripHtml(value = "") {
-    return value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    return value
+        .replace(/<[^>]*>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
 }
 
-export function usePageSeo({
-    title,
-    description,
-    path = "/",
-    image = DEFAULT_IMAGE,
-    type = "website",
-    robots,
-} = {}) {
+export function usePageSeo({ title, description, path = "/", image = DEFAULT_IMAGE, type = "website", robots } = {}) {
     useHead(() => {
         const resolvedTitle = resolveValue(title) ?? DEFAULT_TITLE;
         const resolvedDescription = stripHtml(resolveValue(description) ?? DEFAULT_DESCRIPTION);

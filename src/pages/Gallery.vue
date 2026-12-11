@@ -50,9 +50,7 @@ const props = defineProps({
 const gallery = computed(() => galleries.find((item) => item.slug === props.slug));
 const lightboxVisible = ref(false);
 const lightboxIndex = ref(0);
-const lightboxImages = computed(() =>
-    (gallery.value?.images ?? []).map((src) => getGalleryResponsiveImage(src).src),
-);
+const lightboxImages = computed(() => (gallery.value?.images ?? []).map((src) => getGalleryResponsiveImage(src).src));
 
 usePageSeo({
     title: () => (gallery.value ? `${gallery.value.title} - Galerie Minotura` : "Galeria - Minotur"),

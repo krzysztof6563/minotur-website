@@ -51,7 +51,7 @@ async function main() {
     const staticRoutePaths = routes
         .filter(isSitemapRoute)
         .map((route) => route.path)
-        .filter((routePath) => !isEventRoutePath(routePath));
+        .filter((routePath) => !isEventRoutePath(routePath) && routePath !== "/404");
     const upcomingEventPaths = upcomingEvents.map((event) => `/wydarzenie/${event.slug}`);
     const routePaths = [...new Set([...staticRoutePaths, ...upcomingEventPaths])].sort((left, right) =>
         left.localeCompare(right),

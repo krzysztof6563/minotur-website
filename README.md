@@ -13,7 +13,7 @@ A statically prerendered site: a landing page with upcoming events, a calendar, 
 
 All copy is in Polish, with per-page metadata, JSON-LD, a generated sitemap and a prerendered `404`.
 
-## Tech stack
+## 🧰 Tech stack
 
 | Layer      | Choice                                             |
 | ---------- | -------------------------------------------------- |
@@ -26,7 +26,7 @@ All copy is in Polish, with per-page metadata, JSON-LD, a generated sitemap and 
 | Formatting | Prettier, checked in CI                            |
 | Local dev  | Docker Compose + `make`                            |
 
-## Getting started
+## 🌱 Getting started
 
 You only need Docker with Compose.
 
@@ -51,7 +51,7 @@ Rerun `make install` after `package.json` changes. Run `make` (or `make help`) t
 | `make sync-galleries` | Convert gallery photos to `.webp` and update the image index |
 | `make clean`          | Remove `dist`, the containers and the `node_modules` volume  |
 
-## Adding content
+## ✍️ Adding content
 
 Events and galleries both live in JSON files in `src/data/`.
 
@@ -79,7 +79,7 @@ Re-running the script keeps the existing order, swaps non-webp entries for their
 
 `.heic` files have to be converted by hand first.
 
-## Project structure
+## 🗂️ Project structure
 
 ```text
 .
@@ -96,7 +96,7 @@ Re-running the script keeps the existing order, swaps non-webp entries for their
 └── vite.config.js
 ```
 
-## Deployment
+## 🚀 Deployment
 
 Pushing to `main` triggers GitHub Actions:
 

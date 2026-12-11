@@ -59,7 +59,7 @@ Galleries need the local tooling, because the photos have to be converted to `.w
 
 Run `make new-event` and answer the prompts.
 
-The script asks for the same fields — name, slug, type, date, location and address (prefilled with Komnata Kości), link, tags and description — then inserts the validated entry at the top of `src/data/events.json`.
+The script asks for the same fields — name, slug, type, date, location and address, link, tags and description — then inserts the validated entry at the top of `src/data/events.json`.
 
 Edit the file afterwards to refine the description or tags.
 

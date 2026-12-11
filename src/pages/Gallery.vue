@@ -1,8 +1,8 @@
 <template>
     <section class="container section-pad start">
-        <div style="margin-bottom: 4rem">
+        <div class="gallery-intro">
             <h1>{{ gallery?.title }}</h1>
-            <p v-if="gallery?.description" v-html="gallery.description" style="max-width: unset"></p>
+            <p v-if="gallery?.description" v-html="gallery.description" class="gallery-description"></p>
             <RouterLink v-if="event" :to="`/wydarzenie/${event.slug}`" class="event-link">
                 Zobacz wydarzenie: {{ event.name }}
             </RouterLink>
@@ -32,9 +32,7 @@
             :imgs="lightboxImages"
             :index="lightboxIndex"
             @hide="lightboxVisible = false"
-        >
-            <template #toolbar></template>
-        </VueEasyLightbox>
+        />
     </section>
 </template>
 
@@ -75,12 +73,12 @@ const openLightbox = (index) => {
 </script>
 
 <style lang="scss" scoped>
-.gallery-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 2rem;
-    margin-bottom: 2rem;
+.gallery-intro {
+    margin-bottom: 4rem;
+}
+
+.gallery-description {
+    max-width: unset;
 }
 
 .event-link {

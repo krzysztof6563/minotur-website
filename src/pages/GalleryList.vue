@@ -1,6 +1,6 @@
 <template>
     <section class="container section-pad">
-        <h1 style="margin-top: 0; margin-bottom: 4rem">Galerie wydarzeń</h1>
+        <h1>Galerie wydarzeń</h1>
 
         <div class="gallery-list-grid">
             <article v-for="gallery in galleries" :key="gallery.slug" class="gallery-card">
@@ -37,6 +37,11 @@ usePageSeo({
 </script>
 
 <style lang="scss" scoped>
+h1 {
+    margin-top: 0;
+    margin-bottom: 4rem;
+}
+
 .gallery-list-grid {
     display: grid;
     gap: 1.5rem;

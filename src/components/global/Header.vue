@@ -27,6 +27,7 @@
 
         <nav
             id="mobile-menu"
+            ref="mobileMenu"
             class="mobile-menu"
             :class="{ open: isMenuOpen }"
             :inert="!isMenuOpen || undefined"
@@ -50,6 +51,7 @@ import NavLinks from "./NavLinks.vue";
 const isMenuOpen = ref(false);
 const toggleButton = ref(null);
 const closeButton = ref(null);
+const mobileMenu = ref(null);
 
 const toggleMenu = async () => {
     if (isMenuOpen.value) {
@@ -71,9 +73,39 @@ const closeMenu = () => {
     toggleButton.value?.focus();
 };
 
+const getFocusableElements = () =>
+    Array.from(mobileMenu.value?.querySelectorAll("a[href], button:not([disabled])") ?? []).filter(
+        (element) => element.getClientRects().length > 0,
+    );
+
 const handleKeydown = (event) => {
     if (event.key === "Escape") {
         closeMenu();
+        return;
+    }
+
+    if (event.key !== "Tab" || !isMenuOpen.value) {
+        return;
+    }
+
+    const focusable = getFocusableElements();
+
+    if (!focusable.length) {
+        return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (!mobileMenu.value.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+    } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
     }
 };
 

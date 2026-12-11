@@ -2,7 +2,7 @@
     <section id="kontakt">
         <div class="container section-pad">
             <div class="grid-2x">
-                <div style="max-width: 800px">
+                <div class="contact-info">
                     <h2>Skontaktuj się z nami</h2>
                     <p>
                         Masz pytanie? Chcesz dołączyć do stowarzyszenia, zorganizować wydarzenie albo po prostu
@@ -36,7 +36,7 @@
                 </div>
                 <div>
                     <div class="card rounded">
-                        <h3 style="margin-top: 0">Dane stowarzyszenia</h3>
+                        <h3 class="card-title">Dane stowarzyszenia</h3>
                         <p>
                             <strong>Minotur - Chojnickie Stowarzyszenie Fantastyki i Popkultury</strong><br />
                             ul. Człuchowska 33/10<br />
@@ -60,6 +60,14 @@
 <script setup></script>
 
 <style lang="scss" scoped>
+.contact-info {
+    max-width: 800px;
+}
+
+.card-title {
+    margin-top: 0;
+}
+
 .grid-2x {
     @media screen and (min-width: 992px) {
         grid-template-columns: 2fr 1fr;

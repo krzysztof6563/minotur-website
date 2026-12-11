@@ -47,8 +47,9 @@ onUnmounted(() => {
 </script>
 
 <template>
+    <a class="skip-link" href="#main-content">Przejdź do treści</a>
     <Header />
-    <main>
+    <main id="main-content" tabindex="-1">
         <RouterView />
     </main>
     <Footer />

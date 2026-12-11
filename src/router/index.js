@@ -29,6 +29,11 @@ export const routes = [
     ...galleryRoutes,
     ...eventRoutes,
     {
+        path: "/404",
+        name: "NotFoundPage",
+        component: () => import("../pages/NotFound.vue"),
+    },
+    {
         path: "/:pathMatch(.*)*",
         name: "NotFound",
         component: () => import("../pages/NotFound.vue"),

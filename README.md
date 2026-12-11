@@ -1,5 +1,15 @@
-# Vue 3 + Vite
+# minotur.pl
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+## Development
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+Install `docker` with `compose`.
+Then use the `Makefile` targets:
+
+- `make install` — build the image and install dependencies (rerun after `package.json` changes)
+- `make dev` — dev server at http://localhost:5173
+- `make sync-galleries` — regenerate `src/data/galleries.json`
+- `make clean` — remove `dist`, containers and the `node_modules` volume
+
+## Deployment
+
+GitHub Actions builds on the runner and publishes to GitHub Pages.

@@ -5,9 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "dev_host": "vite dev --host",
     "build": "vite-ssg build && node scripts/generate-sitemap.mjs",
-    "preview": "vite-ssg preview",
+    "preview": "vite preview",
     "sync:galleries": "node scripts/sync-galleries.mjs"
   },
   "dependencies": {

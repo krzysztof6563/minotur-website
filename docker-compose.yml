@@ -1,0 +1,13 @@
+services:
+  dev:
+    build: .
+    image: minotur-website
+    command: npm run dev -- --host
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+
+volumes:
+  node_modules:

@@ -7,6 +7,10 @@ import path from "path";
 export default defineConfig({
     plugins: [vue(), imagetools()],
     base: "/",
+    preview: {
+        host: true,
+        port: 4173,
+    },
     resolve: {
         alias: {
             "@": path.resolve(__dirname, "./src"),

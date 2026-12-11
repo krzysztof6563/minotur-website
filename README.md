@@ -35,6 +35,7 @@ make dev       # http://localhost:5173
 ```
 
 The first start takes a while while the image builds; wait for Vite's "ready" line before opening the URL.
+
 Rerun `make install` after `package.json` changes. Run `make` (or `make help`) to list every target.
 
 ### Make targets
@@ -57,7 +58,9 @@ Galleries need the local tooling, because the photos have to be converted to `.w
 ### Events
 
 Run `make new-event` and answer the prompts.
+
 The script asks for the same fields — name, slug, type, date, location and address (prefilled with Komnata Kości), link, tags and description — then inserts the validated entry at the top of `src/data/events.json`.
+
 Edit the file afterwards to refine the description or tags.
 
 The event page lives at `/wydarzenie/<slug>`.
@@ -69,7 +72,9 @@ The event page lives at `/wydarzenie/<slug>`.
 3. Edit the new entry's `title` and `description`.
 
 The folder name becomes the URL: `/galeria/<slug>`.
+
 Re-running the script keeps the existing order, swaps non-webp entries for their `.webp` twins and only appends genuinely new photos, so curated entries survive.
+
 `.heic` files have to be converted by hand first.
 
 ## Project structure
@@ -97,6 +102,7 @@ Pushing to `main` triggers GitHub Actions:
 - **Deploy** (`pages.yml`) runs `npm run build` — `vite-ssg` prerendering plus `sitemap.xml` generation — and publishes `dist/` to GitHub Pages.
 
 The custom domain comes from `public/CNAME` (`minotur.pl`), and `public/robots.txt` points crawlers at the generated sitemap.
+
 No manual build step is needed for deployment.
 
 ---

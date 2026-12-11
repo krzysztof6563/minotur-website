@@ -21,7 +21,7 @@
         "address": "Cechowa 4, Chojnice",
         "date": "2026-12-11 19:00",
         "eventLink": "https://fb.me/e/a7xtzOwqp",
-        "type": "rpg",
+        "type": "video-games",
         "description": "<p>🎿 Czas nasmarować narty i ruszyć na skocznię! Zapraszamy Was na turniej Deluxe Ski Jump 2 w Komnacie Kości. Przed nami wieczór dalekich lotów, walki o każdy metr i emocji do ostatniego lądowania!</p><p>Pamiętacie jeszcze, jak się latało w DSJ? A może dopiero chcecie spróbować swoich sił? Wpadajcie i sprawdźcie, kto tym razem odleci najdalej!</p><p>🥇 <strong>W co gramy?</strong><br>Deluxe Ski Jump 2 – wracamy do kultowych skoków narciarskich!</p><p>🥈 <strong>Jak się zapisać?</strong><br>Wystarczy kupić dowolny produkt przy barze w dniu turnieju, w godzinach 18:30–18:59.</p><p>🏆 Dla zdobywców pierwszych trzech miejsc przygotowaliśmy upominki!</p><p>🖱️ Macie swoją szczęśliwą myszkę? Możecie ją zabrać i grać na własnym sprzęcie.</p><p>📅 11 grudnia 2026, godz. 19:00<br>📍 Komnata Kości, ul. Cechowa 4, Chojnice</p><p>Zabierzcie znajomych i wpadajcie powalczyć o podium albo pokibicować. Do zobaczenia pod skocznią! 🎿</p>",
         "tags": [
             "Turniej",
@@ -349,6 +349,7 @@
         "address": "Cechowa 4, Chojnice",
         "date": "2026-03-28 14:00",
         "eventLink": "https://fb.me/e/8BZUGotch",
+        "type": "rpg",
         "description": "Zapraszamy na kolejne wydarzenie w Komnacie Kości, tym razem skupiamy się na sesjach RPG!<br> Będzie można zagrać w takich systemach jak: <br>🐉 D&D <br>🔎 Zew Cthulu <br>⛽ Odd Hours <br>🪿 One Honk <br><br>A może chcesz wpaść pogadać lub zagrać w prostą karciankę czy planszówkę? Też jesteś mile widziany! <br>28 marca o godzinie 14:00 każdy z Was jest zaproszony. <br>🫵 Tak Ciebie też to się tyczy, więc rezerwuj czas na spotkanie z Minoturem przed świętami! <br>A kto wie, może nawet weźmiesz udział w szukaniu jajek..."
     },
     {
@@ -358,6 +359,7 @@
         "address": "Cechowa 4, Chojnice",
         "date": "2026-03-14 14:00",
         "eventLink": "https://fb.me/e/8BZUGotch",
+        "type": "rpg",
         "description": "Macie ochotę spędzić sobotnie popołudnie w ciekawy sposób i w gronie niezwykłych ludzi? Przychodzimy wam z pomocą bo już 14 marca Minotur wraz z Komnatą Kości zapraszają na sesje rpg, zanurz się w mrocznym klimacie Zew Cthulu lub fantastycznym D&D. Dla fanów bardziej tradycyjnych gier oferujemy planszówki i dobrą atmosferę."
     }
 ]

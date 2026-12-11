@@ -1,6 +1,7 @@
 import { readdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -8,7 +9,9 @@ const rootDir = path.resolve(__dirname, "..");
 const galleriesJsonPath = path.join(rootDir, "src/data/galleries.json");
 const galleriesDirPath = path.join(rootDir, "src/assets/images/galleries");
 const galleryImageBasePath = "/assets/images/galleries";
-const imageExtensions = new Set([".avif", ".gif", ".jpeg", ".jpg", ".png", ".webp"]);
+
+const imageExtension = ".webp";
+const convertibleExtensions = new Set([".jpg", ".jpeg", ".png", ".avif", ".gif", ".tif", ".tiff"]);
 const acronymMap = new Map([["rpg", "RPG"]]);
 
 function formatTitleFromSlug(slug) {
@@ -34,16 +37,85 @@ function formatTitleFromSlug(slug) {
         .join(" ");
 }
 
-async function getGalleryImages(folderName) {
+async function scanGalleryFolder(folderName) {
     const folderPath = path.join(galleriesDirPath, folderName);
-    const entries = await readdir(folderPath, { withFileTypes: true });
-
-    return entries
+    const entries = (await readdir(folderPath, { withFileTypes: true }))
         .filter((entry) => entry.isFile())
         .map((entry) => entry.name)
-        .filter((fileName) => imageExtensions.has(path.extname(fileName).toLowerCase()))
+        .sort((left, right) => left.localeCompare(right, undefined, { numeric: true }));
+
+    const webpFiles = new Set(entries.filter((fileName) => path.extname(fileName).toLowerCase() === imageExtension));
+    let convertedCount = 0;
+    const skipped = [];
+    const unsupported = [];
+
+    for (const fileName of entries) {
+        const extension = path.extname(fileName).toLowerCase();
+
+        if (extension === imageExtension) {
+            continue;
+        }
+
+        if (!convertibleExtensions.has(extension)) {
+            unsupported.push(fileName);
+            continue;
+        }
+
+        const targetName = `${path.basename(fileName, path.extname(fileName))}${imageExtension}`;
+
+        if (webpFiles.has(targetName)) {
+            skipped.push(fileName);
+            continue;
+        }
+
+        await sharp(path.join(folderPath, fileName))
+            .rotate()
+            .resize({ width: 2000, height: 2000, fit: "inside", withoutEnlargement: true })
+            .webp({ quality: 80 })
+            .toFile(path.join(folderPath, targetName));
+
+        webpFiles.add(targetName);
+        convertedCount += 1;
+    }
+
+    const images = [...webpFiles]
         .sort((left, right) => left.localeCompare(right, undefined, { numeric: true }))
         .map((fileName) => `${galleryImageBasePath}/${folderName}/${fileName}`);
+
+    return { images, convertedCount, skipped, unsupported };
+}
+
+function mergeGalleryImages(existingImages, folderImages) {
+    const available = new Set(folderImages);
+    const existing = new Set(existingImages);
+    const merged = [];
+
+    for (const image of existingImages) {
+        if (available.has(image)) {
+            merged.push(image);
+            continue;
+        }
+
+        const extension = path.extname(image).toLowerCase();
+
+        if (extension !== imageExtension) {
+            const twin = `${image.slice(0, -extension.length)}${imageExtension}`;
+
+            if (available.has(twin) && !existing.has(twin)) {
+                merged.push(twin);
+            }
+        }
+    }
+
+    const seen = new Set(merged);
+
+    for (const image of folderImages) {
+        if (!seen.has(image)) {
+            merged.push(image);
+        }
+    }
+
+    return merged;
 }
 
 async function getFolderTimestamp(folderName) {
@@ -76,31 +148,79 @@ async function main() {
         return left.localeCompare(right, undefined, { numeric: true });
     });
 
-    const missingFolders = sortedFolderNames.filter((folderName) => !existingSlugs.has(folderName));
+    const scans = new Map();
+    let convertedTotal = 0;
+    const skipped = [];
+    const unsupported = [];
 
-    const newGalleries = await Promise.all(
-        missingFolders.map(async (folderName) => ({
-            slug: folderName,
-            title: formatTitleFromSlug(folderName),
-            description: "",
-            images: await getGalleryImages(folderName),
-        })),
-    );
+    for (const folderName of sortedFolderNames) {
+        const scan = await scanGalleryFolder(folderName);
+        scans.set(folderName, scan);
 
-    if (newGalleries.length === 0) {
-        console.log("No missing galleries found.");
-        return;
+        if (scan.convertedCount > 0) {
+            console.log(`Converted ${scan.convertedCount} image(s) to .webp in ${folderName}.`);
+            convertedTotal += scan.convertedCount;
+        }
+        skipped.push(...scan.skipped.map((fileName) => `${folderName}/${fileName}`));
+        unsupported.push(...scan.unsupported.map((fileName) => `${folderName}/${fileName}`));
     }
 
-    const updatedGalleries = [...newGalleries.reverse(), ...galleries];
-    const nextJson = `${JSON.stringify(updatedGalleries, null, 4)}\n`;
+    const changedGalleries = [];
+    const updatedGalleries = galleries.map((gallery) => {
+        const scan = scans.get(gallery.slug);
 
-    await writeFile(galleriesJsonPath, nextJson, "utf8");
+        if (!scan || !Array.isArray(gallery.images)) {
+            return gallery;
+        }
 
-    console.log(`Added ${newGalleries.length} gallery entr${newGalleries.length === 1 ? "y" : "ies"}:`);
+        const images = mergeGalleryImages(gallery.images, scan.images);
 
-    for (const gallery of newGalleries) {
-        console.log(`- ${gallery.slug} -> ${gallery.title} (${gallery.images.length} images)`);
+        if (JSON.stringify(images) === JSON.stringify(gallery.images)) {
+            return gallery;
+        }
+
+        changedGalleries.push(gallery.slug);
+        return { ...gallery, images };
+    });
+
+    const missingFolders = sortedFolderNames.filter((folderName) => !existingSlugs.has(folderName));
+    const newGalleries = missingFolders.map((folderName) => ({
+        slug: folderName,
+        title: formatTitleFromSlug(folderName),
+        description: "",
+        images: scans.get(folderName).images,
+    }));
+
+    const updated = [...newGalleries.reverse(), ...updatedGalleries];
+    const nextJson = `${JSON.stringify(updated, null, 4)}\n`;
+    const hasChanges = nextJson !== galleriesJson;
+
+    if (hasChanges) {
+        await writeFile(galleriesJsonPath, nextJson, "utf8");
+    }
+
+    if (newGalleries.length > 0) {
+        console.log(`Added ${newGalleries.length} gallery entr${newGalleries.length === 1 ? "y" : "ies"}:`);
+
+        for (const gallery of newGalleries) {
+            console.log(`- ${gallery.slug} -> ${gallery.title} (${gallery.images.length} images)`);
+        }
+    }
+
+    if (changedGalleries.length > 0) {
+        console.log(`Refreshed image list for: ${changedGalleries.join(", ")}.`);
+    }
+
+    if (!hasChanges && convertedTotal === 0) {
+        console.log("No changes.");
+    }
+
+    if (skipped.length > 0) {
+        console.log(`Skipped ${skipped.length} non-webp file(s) that already have a .webp version.`);
+    }
+
+    if (unsupported.length > 0) {
+        console.warn(`Unsupported file type(s), convert to .webp manually: ${unsupported.join(", ")}`);
     }
 }
 

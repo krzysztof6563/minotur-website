@@ -14,7 +14,7 @@
 
 <script setup>
 import { useHead } from "@unhead/vue";
-import { seoDefaults, usePageSeo } from "@/composables/usePageSeo";
+import { seoDefaults, stripHtml, usePageSeo } from "@/composables/usePageSeo";
 import EventTable from "../components/EventTable.vue";
 import EventChips from "../components/EventChips.vue";
 import { events, parseEventDate } from "../helpers/events";
@@ -34,7 +34,7 @@ const eventJsonLd = event
           startDate: parseEventDate(event.date).toISOString(),
           eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
           eventStatus: "https://schema.org/EventScheduled",
-          description: event.description,
+          description: stripHtml(event.description),
           url: eventUrl,
           location: {
               "@type": "Place",

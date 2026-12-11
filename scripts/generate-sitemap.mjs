@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 
 import { routes } from "../src/router/index.js";
 import { upcomingEvents } from "../src/helpers/events.js";
+import { SITE_URL } from "../src/site.js";
+import { assertCnameMatches, normalizeSiteUrl } from "./lib/site.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -12,18 +14,7 @@ const publicDir = path.join(rootDir, "public");
 const distDir = path.join(rootDir, "dist");
 const cnamePath = path.join(publicDir, "CNAME");
 const outputPath = path.join(distDir, "sitemap.xml");
-
-function normalizeSiteUrl(siteUrl) {
-    const value = siteUrl.trim();
-
-    if (!value) {
-        throw new Error("Site URL is empty.");
-    }
-
-    const withProtocol = /^https?:\/\//.test(value) ? value : `https://${value}`;
-
-    return withProtocol.replace(/\/+$/, "");
-}
+const robotsPath = path.join(distDir, "robots.txt");
 
 function isSitemapRoute(route) {
     return route.path && !route.path.includes(":");
@@ -41,6 +32,11 @@ function buildUrlEntry(siteUrl, routePath) {
 
 async function main() {
     const cname = await readFile(cnamePath, "utf8");
+
+    if (!process.env.SITE_URL) {
+        assertCnameMatches(cname, SITE_URL);
+    }
+
     const siteUrl = normalizeSiteUrl(process.env.SITE_URL ?? cname);
     const staticRoutePaths = routes
         .filter(isSitemapRoute)
@@ -62,7 +58,11 @@ async function main() {
     await mkdir(distDir, { recursive: true });
     await writeFile(outputPath, sitemap, "utf8");
 
+    const robots = ["User-agent: *", "Allow: /", "", `Sitemap: ${siteUrl}/sitemap.xml`, ""].join("\n");
+    await writeFile(robotsPath, robots, "utf8");
+
     console.log(`Generated sitemap: ${outputPath}`);
+    console.log(`Generated robots.txt: ${robotsPath}`);
 }
 
 main().catch((error) => {

@@ -25,6 +25,7 @@ All copy is in Polish, with per-page metadata, JSON-LD, a generated sitemap and 
 | Galleries  | `vue-easy-lightbox`                                |
 | Formatting | Prettier, checked in CI                            |
 | Tests      | `node --test`, run in CI                           |
+| Runtime    | Node 22, pinned in `.nvmrc`                        |
 | Local dev  | Docker Compose + `make`                            |
 
 ## 🌱 Getting started
@@ -38,21 +39,21 @@ make dev       # http://localhost:5173
 
 The first start takes a while while the image builds; wait for Vite's "ready" line before opening the URL.
 
-Rerun `make install` after `package.json` changes. Run `make` (or `make help`) to list every target.
+Rerun `make install` after `package.json` changes. Dependencies are reinstalled automatically when `package-lock.json` changes: the container checks the lockfile on start, and `make dev` recreates the container so it picks up the new install. Run `make` (or `make help`) to list every target.
 
 ### Make targets
 
-| Target                | What it does                                                 |
-| --------------------- | ------------------------------------------------------------ |
-| `make help`           | List available targets                                       |
-| `make install`        | Build the image and install dependencies                     |
-| `make dev`            | Run the dev server at http://localhost:5173                  |
-| `make test`           | Run the unit tests                                           |
-| `make validate-data`  | Validate `events.json` and `galleries.json`                  |
-| `make format`         | Format source files with Prettier                            |
-| `make new-event`      | Add an event to `src/data/events.json`                       |
-| `make sync-galleries` | Convert gallery photos to `.webp` and update the image index |
-| `make clean`          | Remove `dist`, the containers and the `node_modules` volume  |
+| Target                | What it does                                                  |
+| --------------------- | ------------------------------------------------------------- |
+| `make help`           | List available targets                                        |
+| `make install`        | Build the image and sync dependencies if the lockfile changed |
+| `make dev`            | Run the dev server at http://localhost:5173                   |
+| `make test`           | Run the unit tests                                            |
+| `make validate-data`  | Validate `events.json` and `galleries.json`                   |
+| `make format`         | Format source files with Prettier                             |
+| `make new-event`      | Add an event to `src/data/events.json`                        |
+| `make sync-galleries` | Convert gallery photos to `.webp` and update the image index  |
+| `make clean`          | Remove `dist`, the containers and the `node_modules` volume   |
 
 ## ✍️ Adding content
 
@@ -90,14 +91,15 @@ Commit both the converted `.webp` files and `src/data/galleries.json`; CI fails 
 
 ```text
 .
-├── public/          # served as-is: CNAME, favicon, OG image, robots.txt
-├── scripts/         # data validation, event helper, gallery sync, sitemap generator
+├── public/          # served as-is: CNAME, favicon, OG image
+├── scripts/         # data validation, event helper, gallery sync, sitemap + robots generator
 ├── src/
 │   ├── assets/      # logo, fonts, photos
 │   ├── components/  # UI building blocks
 │   ├── data/        # events.json and galleries.json
 │   ├── pages/       # route views
 │   ├── router/      # routes generated from the data files
+│   ├── site.js      # site URL and name shared by the app and build scripts
 │   └── style.scss   # global styles
 ├── test/            # unit tests, run with node --test
 ├── Makefile         # developer shortcuts
@@ -111,7 +113,7 @@ Pushing to `main` triggers GitHub Actions:
 - **CI** (`ci.yml`) validates the JSON data, runs the unit tests, checks formatting with `npm run format:check`, and re-runs `sync:galleries`.
 - **Deploy** (`pages.yml`) runs `npm run build` — `vite-ssg` prerendering plus `sitemap.xml` generation — and publishes `dist/` to GitHub Pages.
 
-The custom domain comes from `public/CNAME` (`minotur.pl`), and `public/robots.txt` points crawlers at the generated sitemap.
+The custom domain comes from `public/CNAME` (`minotur.pl`); the build writes `robots.txt` next to the generated sitemap and fails if `CNAME` disagrees with `SITE_URL` in `src/site.js`.
 
 No manual build step is needed for deployment.
 

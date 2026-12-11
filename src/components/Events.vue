@@ -29,8 +29,8 @@
                     <h3 style="margin-top: 0">Brak aktualnie zaplanowanych wydarzeń</h3>
                 </div>
                 <div class="calendar" style="position: relative">
-                    <div class="calendar-wrap" style="position: sticky; top: 2rem">
-                        <FullCalendar :options="calendarOptions" />
+                    <div ref="calendarAnchor" class="calendar-wrap" style="position: sticky; top: 2rem">
+                        <EventCalendar v-if="showCalendar" />
                     </div>
                 </div>
             </div>
@@ -39,19 +39,18 @@
 </template>
 
 <script setup>
-import FullCalendar from "@fullcalendar/vue3";
-import dayGridPlugin from "@fullcalendar/daygrid";
-import interactionPlugin from "@fullcalendar/interaction";
-import plLocale from "@fullcalendar/core/locales/pl";
-import { computed, nextTick, ref } from "vue";
-import { events, upcomingEvents } from "../helpers/events";
-import { useRouter } from "vue-router";
+import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from "vue";
+import { upcomingEvents } from "../helpers/events";
 import EventTable from "./EventTable.vue";
 import EventChips from "./EventChips.vue";
 
+const EventCalendar = defineAsyncComponent(() => import("./EventCalendar.vue"));
+
 const expandedIndices = ref(new Set());
 const eventRefs = ref({});
-const $router = useRouter();
+const calendarAnchor = ref(null);
+const showCalendar = ref(false);
+let calendarObserver;
 
 const isExpanded = (index) => expandedIndices.value.has(index);
 
@@ -74,22 +73,30 @@ const toggleExpanded = (index) => {
     expandedIndices.value = next;
 };
 
-function eventsToFullCalendar() {
-    return events.map((el) => {
-        return {
-            title: el.name,
-            date: el.date,
-            url: `/wydarzenie/${el.slug}`,
-        };
-    });
-}
+onMounted(() => {
+    if (!("IntersectionObserver" in window)) {
+        showCalendar.value = true;
+        return;
+    }
 
-const calendarOptions = {
-    plugins: [dayGridPlugin, interactionPlugin],
-    initialView: "dayGridMonth",
-    events: eventsToFullCalendar(),
-    locale: plLocale,
-};
+    calendarObserver = new IntersectionObserver(
+        (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                showCalendar.value = true;
+                calendarObserver.disconnect();
+            }
+        },
+        { rootMargin: "200px" },
+    );
+
+    if (calendarAnchor.value) {
+        calendarObserver.observe(calendarAnchor.value);
+    }
+});
+
+onBeforeUnmount(() => {
+    calendarObserver?.disconnect();
+});
 </script>
 
 <style lang="scss" scoped>

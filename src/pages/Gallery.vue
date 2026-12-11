@@ -16,6 +16,7 @@
                 <Picture
                     :src="image"
                     :alt="`Minotur Chojnice - ${gallery.title} - zdjęcie ${index + 1}`"
+                    :resolver="getGalleryResponsiveImage"
                     class="gallery-image w-100 gallery-img rounded"
                     sizes="(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 100vw"
                 />
@@ -38,7 +39,7 @@
 import { computed, ref } from "vue";
 import galleries from "@/data/galleries.json";
 import Picture from "@/components/utilities/Picture.vue";
-import { getResponsiveImage } from "@/assets/images/responsive";
+import { getGalleryResponsiveImage } from "@/assets/images/responsiveGallery";
 import { usePageSeo } from "@/composables/usePageSeo";
 import VueEasyLightbox from "vue-easy-lightbox";
 
@@ -49,7 +50,9 @@ const props = defineProps({
 const gallery = computed(() => galleries.find((item) => item.slug === props.slug));
 const lightboxVisible = ref(false);
 const lightboxIndex = ref(0);
-const lightboxImages = computed(() => (gallery.value?.images ?? []).map((src) => getResponsiveImage(src).src));
+const lightboxImages = computed(() =>
+    (gallery.value?.images ?? []).map((src) => getGalleryResponsiveImage(src).src),
+);
 
 usePageSeo({
     title: () => (gallery.value ? `${gallery.value.title} - Galerie Minotura` : "Galeria - Minotur"),

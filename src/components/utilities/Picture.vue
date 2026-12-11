@@ -26,8 +26,9 @@ const props = defineProps({
     loading: { type: String, default: "lazy" },
     decoding: { type: String, default: "async" },
     fetchpriority: { type: String, default: "auto" },
+    resolver: { type: Function, default: getResponsiveImage },
 });
 
 const sizesAttr = props.sizes || undefined;
-const image = computed(() => getResponsiveImage(props.src));
+const image = computed(() => props.resolver(props.src));
 </script>
